@@ -6,6 +6,10 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finPlotParametric.cpp
+ *  \brief Implementation of the parametric curve plotter declared in finPlotParametric.h.
+ */
+
 #include "finPlotParametric.h"
 
 #include <qmath.h>

@@ -3,7 +3,11 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2025 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finPlotFunction.cpp
+ *  \brief Implementation of the adaptive function plotter declared in finPlotFunction.h.
  */
 
 #include "finPlotFunction.h"
