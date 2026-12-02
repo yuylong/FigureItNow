@@ -6,6 +6,10 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finPlotPolar.cpp
+ *  \brief Implementation of the polar curve plotter declared in finPlotPolar.h.
+ */
+
 #include "finPlotPolar.h"
 
 #include "finPlotFunction.h"
