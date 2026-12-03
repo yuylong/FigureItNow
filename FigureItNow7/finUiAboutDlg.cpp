@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2017 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiAboutDlg.cpp
+ *  \brief Implementation of the "About FigureItNow" dialog.
+ *
+ *  Creates the dialog from the generated UI and fills the version placeholders in the copyright label with
+ *  the application version, the Git build metadata, and the Qt versions used for building and running.
+ */
+
 #include "finUiAboutDlg.h"
 #include "ui_finUiAboutDlg.h"
 
