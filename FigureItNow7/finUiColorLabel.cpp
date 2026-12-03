@@ -3,7 +3,14 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2017 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finUiColorLabel.cpp
+ *  \brief Implementation of the finUiColorLabel color display and editor.
+ *
+ *  Paints the current color as the label background with contrasting text, and handles left-button
+ *  double-clicks by opening a QColorDialog to choose a new color.
  */
 
 #include "finUiColorLabel.h"
