@@ -75,7 +75,7 @@ public:
      *  \brief Read individual border, arrow, and text properties.
      */
     ///@{
-    /*! \brief Returns the border pen width. */
+    /*! \brief Returns the fractional border pen width used as the dot size. */
     double getDotSize() const;
     /*! \brief Returns the border color. */
     QColor getBorderColor() const;
@@ -132,7 +132,7 @@ public:
      *  \brief Update individual border, arrow, and text properties.
      */
     ///@{
-    /*! \brief Sets the positive border pen width. */
+    /*! \brief Sets the positive fractional border pen width used as the dot size. */
     void setDotSize(double size);
     /*! \brief Sets the border color. */
     void setBorderColor(const QColor &color);

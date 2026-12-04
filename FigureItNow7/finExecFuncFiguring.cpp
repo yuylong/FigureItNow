@@ -891,66 +891,70 @@ static finErrorCode _sysfunc_write_fig_config(finExecFunction *self, finExecEnvi
         return finErrorKits::EC_INVALID_PARAM;
 
     QString cfgname = cfgnamevar->getStringValue();
-    if ( QString::compare(cfgname, "dot_size") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+    try {
+        if ( QString::compare(cfgname, "dot_size") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setDotSize(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "border_color") == 0 ) {
+            QColor color;
+            cfgvalue->readColorValue(&color);
+            figconfig->setBorderColor(color);
+        } else if ( QString::compare(cfgname, "fill_color") == 0 ) {
+            QColor color;
+            cfgvalue->readColorValue(&color);
+            figconfig->setFillColor(color);
+        } else if ( QString::compare(cfgname, "start_arrow_type") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_STRING )
+                return finErrorKits::EC_INVALID_PARAM;
+            finFigureArrowType arwtype = finFigureArrow::parseTypeString(cfgvalue->getStringValue());
+            figconfig->setStartArrowType(arwtype);
+        } else if ( QString::compare(cfgname, "start_arrow_size") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setStartArrowSize(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "start_arrow_rad") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setStartArrowRadian(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "end_arrow_type") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_STRING )
+                return finErrorKits::EC_INVALID_PARAM;
+            finFigureArrowType arwtype = finFigureArrow::parseTypeString(cfgvalue->getStringValue());
+            figconfig->setEndArrowType(arwtype);
+        } else if ( QString::compare(cfgname, "end_arrow_size") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setEndArrowSize(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "end_arrow_rad") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setEndArrowRadian(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "font_name") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_STRING )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setFontName(cfgvalue->getStringValue());
+        } else if ( QString::compare(cfgname, "font_size") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            figconfig->setFontPointSize(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "font_bold") == 0 ) {
+            bool blval;
+            cfgvalue->readBoolValue(&blval);
+            figconfig->setFontBold(blval);
+        } else if ( QString::compare(cfgname, "font_italic") == 0 ) {
+            bool blval;
+            cfgvalue->readBoolValue(&blval);
+            figconfig->setFontItalic(blval);
+        } else if ( QString::compare(cfgname, "font_color") == 0 ) {
+            QColor color;
+            cfgvalue->readColorValue(&color);
+            figconfig->setFontColor(color);
+        } else {
             return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setDotSize(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "border_color") == 0 ) {
-        QColor color;
-        cfgvalue->readColorValue(&color);
-        figconfig->setBorderColor(color);
-    } else if ( QString::compare(cfgname, "fill_color") == 0 ) {
-        QColor color;
-        cfgvalue->readColorValue(&color);
-        figconfig->setFillColor(color);
-    } else if ( QString::compare(cfgname, "start_arrow_type") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_STRING )
-            return finErrorKits::EC_INVALID_PARAM;
-        finFigureArrowType arwtype = finFigureArrow::parseTypeString(cfgvalue->getStringValue());
-        figconfig->setStartArrowType(arwtype);
-    } else if ( QString::compare(cfgname, "start_arrow_size") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setStartArrowSize(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "start_arrow_rad") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setStartArrowRadian(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "end_arrow_type") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_STRING )
-            return finErrorKits::EC_INVALID_PARAM;
-        finFigureArrowType arwtype = finFigureArrow::parseTypeString(cfgvalue->getStringValue());
-        figconfig->setEndArrowType(arwtype);
-    } else if ( QString::compare(cfgname, "end_arrow_size") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setEndArrowSize(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "end_arrow_rad") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setEndArrowRadian(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "font_name") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_STRING )
-            return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setFontName(cfgvalue->getStringValue());
-    } else if ( QString::compare(cfgname, "font_size") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        figconfig->setFontPointSize(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "font_bold") == 0 ) {
-        bool blval;
-        cfgvalue->readBoolValue(&blval);
-        figconfig->setFontBold(blval);
-    } else if ( QString::compare(cfgname, "font_italic") == 0 ) {
-        bool blval;
-        cfgvalue->readBoolValue(&blval);
-        figconfig->setFontItalic(blval);
-    } else if ( QString::compare(cfgname, "font_color") == 0 ) {
-        QColor color;
-        cfgvalue->readColorValue(&color);
-        figconfig->setFontColor(color);
-    } else {
-        return finErrorKits::EC_INVALID_PARAM;
+        }
+    } catch (finException &e) {
+        return e.getErrorCode();
     }
 
     flowctl->setFlowNext();
@@ -1216,122 +1220,126 @@ static finErrorCode _sysfunc_write_graph_config(finExecFunction *self, finExecEn
         return finErrorKits::EC_INVALID_PARAM;
 
     QString cfgname = cfgnamevar->getStringValue();
-    if ( QString::compare(cfgname, "unit_size") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setAxisUnitPixelSize(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "background_color") == 0 ) {
-        QColor color;
-        cfgvalue->readColorValue(&color);
-        graphconfig->setBackgroundColor(color);
-    } else if ( QString::compare(cfgname, "panel_width") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setPanelPixelWidth(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "panel_height") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setPanelPixelHeight(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "panel_size") == 0 ) {
-        int arylen = 0;
-        if ( !cfgvalue->isNumericArray(&arylen) )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setPanelPixelSize(cfgvalue->getVariableItemAt(0)->getNumericValue(),
-                                       cfgvalue->getVariableItemAt(1)->getNumericValue());
-    } else if ( QString::compare(cfgname, "origin_point_x") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setOriginPixelPointX(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "origin_point_y") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setOriginPixelPointY(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "origin_point") == 0 ) {
-        int arylen = 0;
-        if ( !cfgvalue->isNumericArray(&arylen) )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setOriginPixelPoint(cfgvalue->getVariableItemAt(0)->getNumericValue(),
-                                         cfgvalue->getVariableItemAt(1)->getNumericValue());
-    } else if ( QString::compare(cfgname, "axis_rad_z") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setAxisRadZ(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "axis_scale_z") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        graphconfig->setAxisScaleZ(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "render_level") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_STRING )
-            return finErrorKits::EC_INVALID_PARAM;
-        QPainter::RenderHints hints = finGraphConfig::parseRenderHints(cfgvalue->getStringValue());
-        graphconfig->setRenderHints(hints);
-    } else if ( QString::compare(cfgname, "transform") == 0 ) {
-        if ( cfgvalue->getType() != finExecVariable::TP_STRING )
-            return finErrorKits::EC_INVALID_PARAM;
-        finGraphTransType type = finGraphTrans::parseTransformType(cfgvalue->getStringValue());
-        graphconfig->setTransformType(type);
-    } else if ( QString::compare(cfgname, "rect_trans_zoom_x") == 0 ) {
-        if ( cfgvalue->getType() !=  finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( graphconfig->getTransformType() != finGraphTrans::TP_RECT )
-            return finErrorKits::EC_STATE_ERROR;
-        finGraphTransRect *recttrans = static_cast<finGraphTransRect *>(graphconfig->getTransform());
-        if ( recttrans == nullptr )
-            return finErrorKits::EC_STATE_ERROR;
-        recttrans->setAxisZoomX(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "rect_trans_zoom_y") == 0 ) {
-        if ( cfgvalue->getType() !=  finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( graphconfig->getTransformType() != finGraphTrans::TP_RECT )
-            return finErrorKits::EC_STATE_ERROR;
-        finGraphTransRect *recttrans = static_cast<finGraphTransRect *>(graphconfig->getTransform());
-        if ( recttrans == nullptr )
-            return finErrorKits::EC_STATE_ERROR;
-        recttrans->setAxisZoomY(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "affine_trans_clear_act") == 0 ) {
-        if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
-            return finErrorKits::EC_STATE_ERROR;
-        finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
-        if ( affine == nullptr )
-            return finErrorKits::EC_STATE_ERROR;
-        affine->reset();
-    } else if ( QString::compare(cfgname, "affine_trans_append_rotate") == 0 ) {
-        if ( cfgvalue->getType() !=  finExecVariable::TP_NUMERIC )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
-            return finErrorKits::EC_STATE_ERROR;
-        finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
-        if ( affine == nullptr )
-            return finErrorKits::EC_STATE_ERROR;
-        affine->appendRotate(cfgvalue->getNumericValue());
-    } else if ( QString::compare(cfgname, "affine_trans_append_scale") == 0 ) {
-        int arylen = 0;
-        if ( !cfgvalue->isNumericArray(&arylen) )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( arylen < 2 )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
-            return finErrorKits::EC_STATE_ERROR;
-        finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
-        if ( affine == nullptr )
-            return finErrorKits::EC_STATE_ERROR;
-        affine->appendScale(cfgvalue->getVariableItemAt(0)->getNumericValue(),
-                            cfgvalue->getVariableItemAt(1)->getNumericValue());
-    } else if ( QString::compare(cfgname, "affine_trans_append_translate") == 0 ) {
-        int arylen = 0;
-        if ( !cfgvalue->isNumericArray(&arylen) )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( arylen < 2 )
-            return finErrorKits::EC_INVALID_PARAM;
-        if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
-            return finErrorKits::EC_STATE_ERROR;
-        finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
-        if ( affine == nullptr )
-            return finErrorKits::EC_STATE_ERROR;
-        affine->appendTranslate(cfgvalue->getVariableItemAt(0)->getNumericValue(),
+    try {
+        if ( QString::compare(cfgname, "unit_size") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setAxisUnitPixelSize(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "background_color") == 0 ) {
+            QColor color;
+            cfgvalue->readColorValue(&color);
+            graphconfig->setBackgroundColor(color);
+        } else if ( QString::compare(cfgname, "panel_width") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setPanelPixelWidth(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "panel_height") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setPanelPixelHeight(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "panel_size") == 0 ) {
+            int arylen = 0;
+            if ( !cfgvalue->isNumericArray(&arylen) )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setPanelPixelSize(cfgvalue->getVariableItemAt(0)->getNumericValue(),
+                                           cfgvalue->getVariableItemAt(1)->getNumericValue());
+        } else if ( QString::compare(cfgname, "origin_point_x") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setOriginPixelPointX(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "origin_point_y") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setOriginPixelPointY(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "origin_point") == 0 ) {
+            int arylen = 0;
+            if ( !cfgvalue->isNumericArray(&arylen) )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setOriginPixelPoint(cfgvalue->getVariableItemAt(0)->getNumericValue(),
+                                             cfgvalue->getVariableItemAt(1)->getNumericValue());
+        } else if ( QString::compare(cfgname, "axis_rad_z") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setAxisRadZ(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "axis_scale_z") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            graphconfig->setAxisScaleZ(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "render_level") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_STRING )
+                return finErrorKits::EC_INVALID_PARAM;
+            QPainter::RenderHints hints = finGraphConfig::parseRenderHints(cfgvalue->getStringValue());
+            graphconfig->setRenderHints(hints);
+        } else if ( QString::compare(cfgname, "transform") == 0 ) {
+            if ( cfgvalue->getType() != finExecVariable::TP_STRING )
+                return finErrorKits::EC_INVALID_PARAM;
+            finGraphTransType type = finGraphTrans::parseTransformType(cfgvalue->getStringValue());
+            graphconfig->setTransformType(type);
+        } else if ( QString::compare(cfgname, "rect_trans_zoom_x") == 0 ) {
+            if ( cfgvalue->getType() !=  finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( graphconfig->getTransformType() != finGraphTrans::TP_RECT )
+                return finErrorKits::EC_STATE_ERROR;
+            finGraphTransRect *recttrans = static_cast<finGraphTransRect *>(graphconfig->getTransform());
+            if ( recttrans == nullptr )
+                return finErrorKits::EC_STATE_ERROR;
+            recttrans->setAxisZoomX(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "rect_trans_zoom_y") == 0 ) {
+            if ( cfgvalue->getType() !=  finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( graphconfig->getTransformType() != finGraphTrans::TP_RECT )
+                return finErrorKits::EC_STATE_ERROR;
+            finGraphTransRect *recttrans = static_cast<finGraphTransRect *>(graphconfig->getTransform());
+            if ( recttrans == nullptr )
+                return finErrorKits::EC_STATE_ERROR;
+            recttrans->setAxisZoomY(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "affine_trans_clear_act") == 0 ) {
+            if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
+                return finErrorKits::EC_STATE_ERROR;
+            finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
+            if ( affine == nullptr )
+                return finErrorKits::EC_STATE_ERROR;
+            affine->reset();
+        } else if ( QString::compare(cfgname, "affine_trans_append_rotate") == 0 ) {
+            if ( cfgvalue->getType() !=  finExecVariable::TP_NUMERIC )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
+                return finErrorKits::EC_STATE_ERROR;
+            finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
+            if ( affine == nullptr )
+                return finErrorKits::EC_STATE_ERROR;
+            affine->appendRotate(cfgvalue->getNumericValue());
+        } else if ( QString::compare(cfgname, "affine_trans_append_scale") == 0 ) {
+            int arylen = 0;
+            if ( !cfgvalue->isNumericArray(&arylen) )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( arylen < 2 )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
+                return finErrorKits::EC_STATE_ERROR;
+            finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
+            if ( affine == nullptr )
+                return finErrorKits::EC_STATE_ERROR;
+            affine->appendScale(cfgvalue->getVariableItemAt(0)->getNumericValue(),
                                 cfgvalue->getVariableItemAt(1)->getNumericValue());
-    } else {
-        return finErrorKits::EC_INVALID_PARAM;
+        } else if ( QString::compare(cfgname, "affine_trans_append_translate") == 0 ) {
+            int arylen = 0;
+            if ( !cfgvalue->isNumericArray(&arylen) )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( arylen < 2 )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE )
+                return finErrorKits::EC_STATE_ERROR;
+            finGraphTransAffine *affine = static_cast<finGraphTransAffine *>(graphconfig->getTransform());
+            if ( affine == nullptr )
+                return finErrorKits::EC_STATE_ERROR;
+            affine->appendTranslate(cfgvalue->getVariableItemAt(0)->getNumericValue(),
+                                    cfgvalue->getVariableItemAt(1)->getNumericValue());
+        } else {
+            return finErrorKits::EC_INVALID_PARAM;
+        }
+    } catch (finException &e) {
+        return e.getErrorCode();
     }
 
     flowctl->setFlowNext();

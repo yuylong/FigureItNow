@@ -3,7 +3,7 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2017 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
 #include "finUiFigConfigDlg.h"
@@ -42,7 +42,7 @@ static inline double _deg_to_rad(int deg)
 void finUiFigConfigDlg::fillFromFigureConfig(finFigureConfig *figcfg)
 {
     ui->lblBorderColor->setColor(figcfg->getBorderColor());
-    ui->spbDotSize->setValue((int)floor(figcfg->getDotSize()));
+    ui->spbDotSize->setValue(figcfg->getDotSize());
 
     ui->cmbStartArrow->setCurrentText(finFigureArrow::getTypeName(figcfg->getStartArrowType()));
     ui->spbStartArwSize->setValue((int)floor(figcfg->getStartArrowSize()));
@@ -64,7 +64,7 @@ void finUiFigConfigDlg::fillFromFigureConfig(finFigureConfig *figcfg)
 void finUiFigConfigDlg::applyToFigureConfig(finFigureConfig *figcfg) const
 {
     figcfg->setBorderColor(ui->lblBorderColor->color());
-    figcfg->setDotSize((double)ui->spbDotSize->value());
+    figcfg->setDotSize(ui->spbDotSize->value());
 
     figcfg->setStartArrowType(finFigureArrow::parseTypeString(ui->cmbStartArrow->currentText()));
     figcfg->setStartArrowSize((double)ui->spbStartArwSize->value());

@@ -59,15 +59,21 @@
          </widget>
         </item>
         <item row="1" column="3">
-         <widget class="QSpinBox" name="spbDotSize">
+         <widget class="QDoubleSpinBox" name="spbDotSize">
           <property name="alignment">
            <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
           </property>
+          <property name="decimals">
+           <number>2</number>
+          </property>
           <property name="minimum">
-           <number>1</number>
+           <double>0.01</double>
           </property>
           <property name="maximum">
-           <number>32</number>
+           <double>32.00</double>
+          </property>
+          <property name="singleStep">
+           <double>0.10</double>
           </property>
          </widget>
         </item>

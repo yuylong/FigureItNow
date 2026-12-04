@@ -67,7 +67,7 @@ const QMarginsF &finFigureConfig::getTextMargins() const
 
 double finFigureConfig::getDotSize() const
 {
-    return this->_borderPen.width();
+    return this->_borderPen.widthF();
 }
 
 QColor finFigureConfig::getBorderColor() const

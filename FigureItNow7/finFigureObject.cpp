@@ -104,7 +104,7 @@ finErrorCode finFigureObjectDot::getPixelFigurePath(QList<finFigurePath> *pathli
         return finErrorKits::EC_NULL_POINTER;
 
     QPointF pixpt = cfg->transformPixelPoint(this->_point);
-    double dotsize = this->_figCfg.getDotSize();
+    double dotsize = qMax(this->_figCfg.getDotSize(), 1.0);
     QPainterPath path;
     if ( this->_figCfg.getBorderPen().capStyle() == Qt::RoundCap ) {
         path.addEllipse(pixpt, dotsize, dotsize);
