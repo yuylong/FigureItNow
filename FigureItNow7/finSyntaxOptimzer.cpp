@@ -6,6 +6,14 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finSyntaxOptimzer.cpp
+ *  \brief Implementations of the optional syntax-tree optimizer.
+ *
+ *  Provides the static pass registry and lookup helpers declared by finSyntaxOptimzer.h, the
+ *  constructor and accessors, and optimize(), which resolves the configured option names and
+ *  applies the matching passes to the syntax tree root.
+ */
+
 #include "finSyntaxOptimzer.h"
 
 #include <QMap>
