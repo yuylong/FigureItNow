@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiCommandLine.cpp
+ *  \brief Implementation of the headless command-line script runner.
+ *
+ *  Parses input script paths and the requested output format, compiles and executes each script through
+ *  finExecMachine, and renders the resulting figure container to PDF, SVG, or a raster image file.
+ */
+
 #include "finUiCommandLine.h"
 
 #include <QDebug>
