@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiFigConfigDlg.cpp
+ *  \brief Implementation of the figure configuration dialog.
+ *
+ *  Initializes the generated UI, converts between radian and degree arrow angles, and transfers
+ *  figure settings between the dialog widgets and finFigureConfig objects.
+ */
+
 #include "finUiFigConfigDlg.h"
 #include "ui_finUiFigConfigDlg.h"
 
@@ -29,11 +36,13 @@ finUiFigConfigDlg::~finUiFigConfigDlg()
     delete ui;
 }
 
+/*! \brief Converts an angle in radians to whole degrees for the UI spin boxes. */
 static inline int _rad_to_deg(double rad)
 {
     return (int)floor(rad * 180.0 / M_PI);
 }
 
+/*! \brief Converts an angle in degrees from the UI spin boxes to radians. */
 static inline double _deg_to_rad(int deg)
 {
     return (double)deg * M_PI / 180.0;
