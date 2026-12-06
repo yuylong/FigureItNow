@@ -3,7 +3,14 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2017 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finUiSyntaxHighlighter.cpp
+ *  \brief Implementation of the FIN script syntax highlighter.
+ *
+ *  Defines the default token formats and regular expressions, handles strings and comments before
+ *  ordinary tokens, and applies the resulting character formats to each highlighted text block.
  */
 
 #include "finUiSyntaxHighlighter.h"
