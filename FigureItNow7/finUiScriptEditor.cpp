@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiScriptEditor.cpp
+ *  \brief Implementation of the script editor tab widget.
+ *
+ *  Handles script file I/O, syntax highlighting, compilation and execution, figure rendering,
+ *  clipboard operations, and figure export to PDF, raster images, SVG, and printers.
+ */
+
 #include "finUiScriptEditor.h"
 #include "ui_finUiScriptEditor.h"
 
@@ -79,9 +86,6 @@ const QString &finUiScriptEditor::getFilename() const
     return this->_filename;
 }
 
-/*!
- * \brief Returns the name shown for this document, translated on every call so that a language switch is picked up.
- */
 QString finUiScriptEditor::getDisplayName() const
 {
     if ( this->_filepath.isEmpty() )
