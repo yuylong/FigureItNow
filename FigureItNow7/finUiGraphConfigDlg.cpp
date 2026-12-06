@@ -3,7 +3,14 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2017 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finUiGraphConfigDlg.cpp
+ *  \brief Implementation of the graph configuration dialog.
+ *
+ *  Transfers graph settings between dialog widgets and finGraphConfig objects, synchronizes
+ *  panel/origin ratios, and manages the rectangular and affine transform argument editors.
  */
 
 #include "finUiGraphConfigDlg.h"
@@ -38,16 +45,19 @@ finUiGraphConfigDlg::~finUiGraphConfigDlg()
     delete ui;
 }
 
+/*! \brief Converts an angle in radians to degrees. */
 static inline double _rad_to_lf_deg(double rad)
 {
     return rad * 180.0 / M_PI;
 }
 
+/*! \brief Converts an angle in radians to whole degrees for integer UI widgets. */
 static inline int _rad_to_deg(double rad)
 {
     return static_cast<int>(floor(_rad_to_lf_deg(rad)));
 }
 
+/*! \brief Converts an angle in degrees from UI widgets to radians. */
 static inline double _deg_to_rad(int deg)
 {
     return static_cast<double>(deg) * M_PI / 180.0;
