@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiSysFuncList.cpp
+ *  \brief Implementation of the system function list widget.
+ *
+ *  Builds the categorized function tree from system function registrations, formats item metadata
+ *  for display, handles language changes, and emits activation signals for list items.
+ */
+
 #include "finUiSysFuncList.h"
 #include "ui_finUiSysFuncList.h"
 
