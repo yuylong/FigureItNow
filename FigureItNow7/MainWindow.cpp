@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file MainWindow.cpp
+ *  \brief Implementation of the application's main window.
+ *
+ *  Implements script tab management, file and edit actions, default configuration dialogs, figure
+ *  drawing and export, system function insertion, help actions, and UI language switching.
+ */
+
 #include "MainWindow.h"
 #include "ui_MainWindow.h"
 
@@ -47,11 +54,6 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-/*!
- * \brief Groups the language actions of the Help menu and connects them to the language manager.
- *
- * The actions are declared in the .ui file; only their mutual exclusivity and their language value are set up here.
- */
 void MainWindow::setupLanguageActions()
 {
     this->_langActionGroup = new QActionGroup(this);
@@ -73,11 +75,6 @@ void MainWindow::setupLanguageActions()
                      this, SLOT(languageAction_triggered(QAction *)));
 }
 
-/*!
- * \brief Re-applies every text that is composed in code instead of coming from the .ui file.
- *
- * Called after the language changed, and once at the end of the construction.
- */
 void MainWindow::retranslateOwnText()
 {
     finUiScriptEditor *cureditor = this->getCurrentEditor();
@@ -96,9 +93,6 @@ void MainWindow::retranslateOwnText()
     this->refreshSysFuncList();
 }
 
-/*!
- * \brief Marks the menu entry that matches the currently effective language.
- */
 void MainWindow::updateLanguageActions()
 {
     int curlang = int(finUiLanguageManager::getInstance()->getLanguage());
