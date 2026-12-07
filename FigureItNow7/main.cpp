@@ -6,6 +6,14 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file main.cpp
+ *  \brief Application entry point for FigureItNow7.
+ *
+ *  Selects GUI or console startup, configures application identity and UI language, and on Windows
+ *  installs a UTF-8 Qt message handler so translated diagnostics remain readable in consoles,
+ *  pipes, and redirected files.
+ */
+
 #include <QApplication>
 #include <QFile>
 
@@ -71,10 +79,10 @@ static void _setupUtf8Console()
 
 
 /*!
- * \brief Gives the application the identity used to locate its settings file.
+ *  \brief Sets the organization and application names used to locate the settings file.
  *
- * QSettings derives the INI path from these names, so they must be set before the language manager reads or writes
- * the settings file.
+ *  QSettings derives the INI path from these names, so they must be set before the language manager
+ *  reads or writes the settings file.
  */
 static void _setupApplicationIdentity()
 {
@@ -82,6 +90,15 @@ static void _setupApplicationIdentity()
     QCoreApplication::setApplicationName(QStringLiteral("FigureItNow7"));
 }
 
+/*!
+ *  \brief Reports whether the application should start in GUI mode.
+ *
+ *  Console mode is selected when \c -c or \c --console appears in the command-line arguments.
+ *
+ *  \param argc  Number of command-line arguments.
+ *  \param argv  Command-line argument array.
+ *  \return \c true for GUI startup; \c false for console startup.
+ */
 static bool _isGUIStartUp(int argc, char *argv[]) {
     for ( int i = 1; i < argc; i++ ) {
         if ( qstrcmp(argv[i], "-c") == 0 ||
@@ -91,6 +108,16 @@ static bool _isGUIStartUp(int argc, char *argv[]) {
     return true;
 }
 
+/*!
+ *  \brief Opens existing script files passed on the command line, or creates an empty document.
+ *
+ *  Arguments that name existing files are opened in the main window. When none of them is an
+ *  existing file, a new empty script document is created instead.
+ *
+ *  \param mw  Main window that receives the script documents. Must not be \c nullptr.
+ *  \param argc  Number of command-line arguments.
+ *  \param argv  Command-line argument array.
+ */
 static void _loadScriptFiles(MainWindow *mw, int argc, char *argv[])
 {
     int filecnt = 0;
@@ -104,6 +131,16 @@ static void _loadScriptFiles(MainWindow *mw, int argc, char *argv[])
         mw->createNewScriptFile();
 }
 
+/*!
+ *  \brief Runs the graphical application.
+ *
+ *  Creates QApplication, configures application identity and saved language, opens command-line
+ *  scripts in the main window, and enters the Qt event loop.
+ *
+ *  \param argc  Number of command-line arguments.
+ *  \param argv  Command-line argument array.
+ *  \return Event loop exit code.
+ */
 static int _guiMain(int argc, char *argv[])
 {
     QApplication a(argc, argv);
@@ -117,6 +154,16 @@ static int _guiMain(int argc, char *argv[])
     return a.exec();
 }
 
+/*!
+ *  \brief Runs the non-interactive command-line application.
+ *
+ *  Creates QApplication for Qt infrastructure, configures application identity and saved language,
+ *  executes finUiCommandLine, and exits without entering the GUI event loop.
+ *
+ *  \param argc  Number of command-line arguments.
+ *  \param argv  Command-line argument array.
+ *  \return \c 0 after command-line work completes.
+ */
 static int _consoleMain(int argc, char *argv[])
 {
     QApplication a(argc, argv);
@@ -130,6 +177,16 @@ static int _consoleMain(int argc, char *argv[])
     return 0;
 }
 
+/*!
+ *  \brief Application entry point.
+ *
+ *  Installs Windows UTF-8 console handling when applicable, chooses GUI or console startup from
+ *  the command-line arguments, and returns the selected entry point's result.
+ *
+ *  \param argc  Number of command-line arguments.
+ *  \param argv  Command-line argument array.
+ *  \return Exit code from _guiMain() or _consoleMain().
+ */
 int main(int argc, char *argv[])
 {
 #ifdef Q_OS_WIN
