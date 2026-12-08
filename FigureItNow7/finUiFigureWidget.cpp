@@ -3,7 +3,14 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2017 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finUiFigureWidget.cpp
+ *  \brief Implementation of the standalone figure display widget.
+ *
+ *  Owns a figure container and graph panel widget, applies figure geometry to the widget, and
+ *  repaints the figure in response to paint events.
  */
 
 #include "finUiFigureWidget.h"

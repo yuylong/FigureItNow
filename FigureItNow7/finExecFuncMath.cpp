@@ -3,7 +3,14 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu
- * Copyright(c) 2015-2025 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finExecFuncMath.cpp
+ *  \brief Implementation of FIN built-in mathematical functions.
+ *
+ *  Implements numeric system functions such as absolute value, sign, logarithms, exponentials, powers, roots, and
+ *  trigonometric helpers.
  */
 
 #include "finExecFunction.h"
@@ -18,6 +25,14 @@
 
 static QString _defFuncCtg("Mathematics");
 
+/*!
+ *  \brief Return the absolute value of the given number.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_abs(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -55,6 +70,14 @@ static struct finExecSysFuncRegItem _funcRegItem_abs = {
     /*._description  =*/ QString("Get the abstractive value of given number."),
 };
 
+/*!
+ *  \brief Return the sign of the given number, as -1, 0, or 1.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_sig(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -99,6 +122,14 @@ static struct finExecSysFuncRegItem _funcRegItem_sig = {
     /*._description  =*/ QString("Get the signature of given number."),
 };
 
+/*!
+ *  \brief The mathematical function -- sin.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_sin(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -136,6 +167,14 @@ static struct finExecSysFuncRegItem _funcRegItem_sin = {
     /*._description  =*/ QString("The mathematical function -- sin."),
 };
 
+/*!
+ *  \brief The mathematical function -- cos.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_cos(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -173,6 +212,14 @@ static struct finExecSysFuncRegItem _funcRegItem_cos = {
     /*._description  =*/ QString("The mathematical function -- cos."),
 };
 
+/*!
+ *  \brief The mathematical function -- tan. An alias of tg.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_tan(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -219,6 +266,14 @@ static struct finExecSysFuncRegItem _funcRegItem_tg = {
     /*._description  =*/ QString("The mathematical function -- tg. An alias of tan."),
 };
 
+/*!
+ *  \brief The mathematical function -- cot. An alias of ctg.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_cot(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -265,6 +320,14 @@ static struct finExecSysFuncRegItem _funcRegItem_ctg = {
     /*._description  =*/ QString("The mathematical function -- ctg. An alias of cot."),
 };
 
+/*!
+ *  \brief The mathematical function -- sec.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_sec(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -302,6 +365,14 @@ static struct finExecSysFuncRegItem _funcRegItem_sec = {
     /*._description  =*/ QString("The mathematical function -- sec."),
 };
 
+/*!
+ *  \brief The mathematical function -- csc.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_csc(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -339,6 +410,14 @@ static struct finExecSysFuncRegItem _funcRegItem_csc = {
     /*._description  =*/ QString("The mathematical function -- csc."),
 };
 
+/*!
+ *  \brief The mathematical function -- ln.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_ln(finExecFunction *self, finExecEnvironment *env,
                                 finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -376,6 +455,14 @@ static struct finExecSysFuncRegItem _funcRegItem_ln = {
     /*._description  =*/ QString("The mathematical function -- ln."),
 };
 
+/*!
+ *  \brief The mathematical function -- log.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_log(finExecFunction *self, finExecEnvironment *env,
                                  finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -415,6 +502,14 @@ static struct finExecSysFuncRegItem _funcRegItem_log = {
     /*._description  =*/ QString("The mathematical function -- log."),
 };
 
+/*!
+ *  \brief The 2D analytic geometry function -- Linear equation.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_linear(finExecFunction *self, finExecEnvironment *env,
                                     finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -460,6 +555,14 @@ static struct finExecSysFuncRegItem _funcRegItem_linear = {
     /*._description  =*/ QString("The 2D analytic geometry function -- Linear equation."),
 };
 
+/*!
+ *  \brief The 2D analytic geometry function -- Quadratic equation.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_quadratic(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -508,6 +611,14 @@ static struct finExecSysFuncRegItem _funcRegItem_quadratic = {
     /*._description  =*/ QString("The 2D analytic geometry function -- Quadratic equation."),
 };
 
+/*!
+ *  \brief The 2D analytic geometry function -- Frequency curve.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_frequency_curve(finExecFunction *self, finExecEnvironment *env,
                                              finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -547,6 +658,14 @@ static struct finExecSysFuncRegItem _funcRegItem_frequency_curve = {
     /*._description  =*/ QString("The 2D analytic geometry function -- Frequency curve."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Circle.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_circle(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -599,6 +718,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_circle = {
     /*._description  =*/ QString("The 2D parametric equation -- Circle."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Ellipse.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_ellipse(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -654,6 +781,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_ellipse = {
     /*._description  =*/ QString("The 2D parametric equation -- Ellipse."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- General Ellipse.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_general_ellipse(finExecFunction *self, finExecEnvironment *env,
                                                   finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -721,6 +856,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_general_ellipse = {
     /*._description  =*/ QString("The 2D parametric equation -- General Ellipse."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Hyperbola.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_hyperbola(finExecFunction *self, finExecEnvironment *env,
                                             finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -786,6 +929,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_hyperbola = {
     /*._description  =*/ QString("The 2D parametric equation -- Hyperbola."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Rational Hyperbola.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_hyperbola_rational(finExecFunction *self, finExecEnvironment *env,
                                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -853,6 +1004,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_hyperbola_rational = {
     /*._description  =*/ QString("The 2D parametric equation -- Rational Hyperbola."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Astroid.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_astroid(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -906,6 +1065,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_astroid = {
     /*._description  =*/ QString("The 2D parametric equation -- Astroid."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Lissajous Curve.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_lissajous(finExecFunction *self, finExecEnvironment *env,
                                             finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -967,6 +1134,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_lissajous = {
     /*._description  =*/ QString("The 2D parametric equation -- Lissajous Curve."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Involute Curve.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_involute(finExecFunction *self, finExecEnvironment *env,
                                            finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1019,6 +1194,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_involute = {
     /*._description  =*/ QString("The 2D parametric equation -- Involute Curve."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Cycloid.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_cycloid(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1071,6 +1254,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_cycloid = {
     /*._description  =*/ QString("The 2D parametric equation -- Cycloid."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Hypotrochoid.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_hypotrochoid(finExecFunction *self, finExecEnvironment *env,
                                                finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1131,6 +1322,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_hypotrochoid = {
     /*._description  =*/ QString("The 2D parametric equation -- Hypotrochoid."),
 };
 
+/*!
+ *  \brief The 2D parametric equation -- Butterfly Curve.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_parm_butterfly(finExecFunction *self, finExecEnvironment *env,
                                             finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1184,6 +1383,14 @@ static struct finExecSysFuncRegItem _funcRegItem_parm_butterfly = {
     /*._description  =*/ QString("The 2D parametric equation -- Butterfly Curve."),
 };
 
+/*!
+ *  \brief The 2D analytic geometry function -- Circle.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_eq2d_circle(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1229,6 +1436,14 @@ static struct finExecSysFuncRegItem _funcRegItem_eq2d_circle = {
     /*._description  =*/ QString("The 2D analytic geometry function -- Circle."),
 };
 
+/*!
+ *  \brief The 2D analytic geometry function -- Ellipse.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_eq2d_ellipse(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1278,6 +1493,14 @@ static struct finExecSysFuncRegItem _funcRegItem_eq2d_ellipse = {
     /*._description  =*/ QString("The 2D analytic geometry function -- Ellipse."),
 };
 
+/*!
+ *  \brief The 2D analytic geometry function -- Hyperbola.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_eq2d_hyperbola(finExecFunction *self, finExecEnvironment *env,
                                             finExecMachine *machine, finExecFlowControl *flowctl)
 {

@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finExecFuncString.cpp
+ *  \brief Implementation of FIN built-in string operation functions.
+ *
+ *  Implements system functions that inspect, slice, search, convert, and format string values used by FIN
+ *  scripts.
+ */
+
 #include "finExecFunction.h"
 
 #include <qmath.h>
@@ -17,6 +24,14 @@
 
 static QString _defFuncCtg("String Operations");
 
+/*!
+ *  \brief Get the length or the number of characters of a given string.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_len(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -56,6 +71,15 @@ static struct finExecSysFuncRegItem _funcRegItem_str_len = {
     /*._description  =*/ QString("Get the length or the number of characters of a given string."),
 };
 
+/*!
+ *  \brief Get the left part of a given string with the given length. If the string length is smaller than the expected
+ *         length, the whole string is returned.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_left(finExecFunction *self, finExecEnvironment *env,
                                       finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -102,6 +126,15 @@ static struct finExecSysFuncRegItem _funcRegItem_str_left = {
                                  "smaller than the expected length, the whole string is returned."),
 };
 
+/*!
+ *  \brief Get the right part of a given string with the given length. If the string length is smaller than the expected
+ *         length, the whole string is returned.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_right(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -148,6 +181,16 @@ static struct finExecSysFuncRegItem _funcRegItem_str_right = {
                                  "smaller than the expected length, the whole string is returned."),
 };
 
+/*!
+ *  \brief Get the sub-string of a given string with the given starting position and length. If the left length is
+ *         smaller than the expected length from the starting position, all the characters rangingfrom the starting
+ *         position to the end will be returned.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_mid(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -198,6 +241,16 @@ static struct finExecSysFuncRegItem _funcRegItem_str_mid = {
                                  "all the characters rangingfrom the starting position to the end will be returned."),
 };
 
+/*!
+ *  \brief Find the sub-string inside a given string, and return the very first index of the sub-string inside a string.
+ *         There are two optional arguments, which 'from' gives the starting position of searching, and the boolean
+ *         value 'case' indicates whether case sensitive.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_find(finExecFunction *self, finExecEnvironment *env,
                                       finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -254,6 +307,16 @@ static struct finExecSysFuncRegItem _funcRegItem_str_find = {
                                  "case sensitive."),
 };
 
+/*!
+ *  \brief Find the sub-string inside a given string, and return the very last index of the sub-string inside a string.
+ *         There are two optional arguments, which 'from' gives the starting position of searching, and the boolean
+ *         value 'case' indicates whether case sensitive.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_bk_find(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -310,6 +373,14 @@ static struct finExecSysFuncRegItem _funcRegItem_str_bk_find = {
                                  "case sensitive."),
 };
 
+/*!
+ *  \brief Return the input string with the leading and trailing white spaces removed.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_str_trim(finExecFunction *self, finExecEnvironment *env,
                                       finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -350,6 +421,15 @@ static struct finExecSysFuncRegItem _funcRegItem_str_trim = {
                                  "and the end."),
 };
 
+/*!
+ *  \brief Return the unicode of the given character. If a string is given as argument, only the unicode of the first
+ *         character is returned.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_chr_unicode(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -391,6 +471,15 @@ static struct finExecSysFuncRegItem _funcRegItem_chr_unicode = {
                                  "the unicode of the first character is returned."),
 };
 
+/*!
+ *  \brief Return the ASCII code of the given character. If a string is given as argument, only the ASCII code of the
+ *         first character is returned.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_chr_ascii(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -432,6 +521,14 @@ static struct finExecSysFuncRegItem _funcRegItem_chr_ascii = {
                                  "the ASCII code of the first character is returned."),
 };
 
+/*!
+ *  \brief Return the character corresponding to the given unicode in numerical variable.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_unicode_chr(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -472,6 +569,14 @@ static struct finExecSysFuncRegItem _funcRegItem_unicode_chr = {
     /*._description  =*/ QString("Return the character corresponding to the given unicode in numerical variable."),
 };
 
+/*!
+ *  \brief Return the character corresponding to the given ASCII code in numerical variable.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_ascii_chr(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {

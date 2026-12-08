@@ -6,6 +6,13 @@
  * Copyright(c) 2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiLanguageManager.h
+ *  \brief Declaration of the UI language manager singleton.
+ *
+ *  This file declares finUiLanguageManager, which owns the application and Qt translators, lists
+ *  available UI languages, and persists the selected language through QSettings.
+ */
+
 #ifndef FINUILANGUAGEMANAGER_H
 #define FINUILANGUAGEMANAGER_H
 

@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finExecFuncFiguring.cpp
+ *  \brief Implementation of FIN built-in figure construction functions.
+ *
+ *  Implements system functions that clear the figure panel and create primitive figure objects such as dots,
+ *  lines, rectangles, polygons, circles, ellipses, and text or image items.
+ */
+
 #include "finExecFunction.h"
 
 #include <qmath.h>
@@ -23,6 +30,14 @@
 
 static QString _defFuncCtg("Figuring");
 
+/*!
+ *  \brief Clear all the figure objects on the panel.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_clear_fig(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -46,6 +61,14 @@ static struct finExecSysFuncRegItem _funcRegItem_clear_fig = {
     /*._description  =*/ QString("Clear all the figure objects on the panel."),
 };
 
+/*!
+ *  \brief Draw a dot at given position on the panel.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_dot(finExecFunction *self, finExecEnvironment *env,
                                       finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -83,6 +106,14 @@ static struct finExecSysFuncRegItem _funcRegItem_draw_dot = {
     /*._description  =*/ QString("Draw a dot at given position on the panel."),
 };
 
+/*!
+ *  \brief Draw a line at given start and end positions on the panel.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode
 _sysfunc_line(finExecFunction *self, finExecEnvironment *env, finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -126,6 +157,14 @@ static struct finExecSysFuncRegItem _funcRegItem_line = {
     /*._description  =*/ QString("Draw a line at given start and end positions on the panel."),
 };
 
+/*!
+ *  \brief Draw multiple continuous lines at given positions on the panel.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_polyline(finExecFunction *self, finExecEnvironment *env,
                                       finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -184,6 +223,15 @@ static struct finExecSysFuncRegItem _funcRegItem_polyline = {
     /*._description  =*/ QString("Draw multiple continuous lines at given positions on the panel."),
 };
 
+/*!
+ *  \brief Draw multiple continuous lines at given positions on the panel. The points are assigned with two arrays of x
+ *         and y coordinates or a matrix with two columns.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_polyline_mat(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -216,6 +264,14 @@ static struct finExecSysFuncRegItem _funcRegItem_polyline_mat = {
                                  "assigned with two arrays of x and y coordinates or a matrix with two columns."),
 };
 
+/*!
+ *  \brief Draw a rectangle with the central position, size and optional sloping radian.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_rect(finExecFunction *self, finExecEnvironment *env,
                                   finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -267,6 +323,14 @@ static struct finExecSysFuncRegItem _funcRegItem_rect = {
     /*._description  =*/ QString("Draw a rectangle with the central position, size and optional sloping radian."),
 };
 
+/*!
+ *  \brief Draw a polygon with the vertexes listed in the argument list.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_polygon(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -325,6 +389,15 @@ static struct finExecSysFuncRegItem _funcRegItem_polygon = {
     /*._description  =*/ QString("Draw a polygon with the vertexes listed in the argument list."),
 };
 
+/*!
+ *  \brief Draw a polygon at given positions on the panel. The points are assigned with two arrays of x and y
+ *         coordinates or a matrix with two columns.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_polygon_mat(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -357,6 +430,14 @@ static struct finExecSysFuncRegItem _funcRegItem_polygon_mat = {
                                  "arrays of x and y coordinates or a matrix with two columns."),
 };
 
+/*!
+ *  \brief Draw a circle with center position and radius.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_circle(finExecFunction *self, finExecEnvironment *env,
                                     finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -401,6 +482,14 @@ static struct finExecSysFuncRegItem _funcRegItem_circle = {
     /*._description  =*/ QString("Draw a circle with center position and radius."),
 };
 
+/*!
+ *  \brief Draw an ellipse with center position, the radius in x and y coordinates, and optional the radian of slope.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_ellipse(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -454,6 +543,15 @@ static struct finExecSysFuncRegItem _funcRegItem_ellipse = {
                                  "optional the radian of slope. "),
 };
 
+/*!
+ *  \brief Creates a text figure object from the script arguments and appends it to the figure container.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \param pinned  Whether the figure stays pinned to the screen position instead of using script coordinates.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_text_base(finExecFunction *self, finExecEnvironment *env,
                                             finExecMachine *machine, finExecFlowControl *flowctl, bool pinned)
 {
@@ -503,6 +601,14 @@ static finErrorCode _sysfunc_draw_text_base(finExecFunction *self, finExecEnviro
     return finErrorKits::EC_SUCCESS;
 }
 
+/*!
+ *  \brief Draw text at given position on the panel.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_text(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -518,6 +624,14 @@ static struct finExecSysFuncRegItem _funcRegItem_draw_text = {
     /*._description  =*/ QString("Draw text at given position on the panel."),
 };
 
+/*!
+ *  \brief Draw pinned text at given position on the panel.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_pinned_text(finExecFunction *self, finExecEnvironment *env,
                                               finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -533,6 +647,15 @@ static struct finExecSysFuncRegItem _funcRegItem_draw_pinned_text = {
     /*._description  =*/ QString("Draw pinned text at given position on the panel."),
 };
 
+/*!
+ *  \brief Creates an image figure object from the script arguments and appends it to the figure container.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \param pinned  Whether the figure stays pinned to the screen position instead of using script coordinates.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_image_base(finExecFunction *self, finExecEnvironment *env,
                                              finExecMachine *machine, finExecFlowControl *flowctl, bool pinned)
 {
@@ -595,6 +718,14 @@ static finErrorCode _sysfunc_draw_image_base(finExecFunction *self, finExecEnvir
     return finErrorKits::EC_SUCCESS;
 }
 
+/*!
+ *  \brief Draw an image at the given position on the panel. The image is the value returned by load_image.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_image(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -611,6 +742,15 @@ static struct finExecSysFuncRegItem _funcRegItem_draw_image = {
                                  "returned by load_image."),
 };
 
+/*!
+ *  \brief Draw a pinned image at the given position on the panel. A pinned image is scaled and rotated with the figure;
+ *         the image is the value returned by load_image.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_draw_pinned_image(finExecFunction *self, finExecEnvironment *env,
                                                finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -628,6 +768,14 @@ static struct finExecSysFuncRegItem _funcRegItem_draw_pinned_image = {
                                  "load_image."),
 };
 
+/*!
+ *  \brief Add axis object with optional parameters.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_axis(finExecFunction *self, finExecEnvironment *env,
                                   finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -693,6 +841,14 @@ static struct finExecSysFuncRegItem _funcRegItem_axis = {
     /*._description  =*/ QString("Add axis object with optional parameters."),
 };
 
+/*!
+ *  \brief Draw a 3D line between two points.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode
 _sysfunc_line3d(finExecFunction *self, finExecEnvironment *env, finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -740,6 +896,14 @@ static struct finExecSysFuncRegItem _funcRegItem_line3d = {
     /*._description  =*/ QString("Draw a 3D line between two points."),
 };
 
+/*!
+ *  \brief Return color value by name.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_named_color(finExecFunction *self, finExecEnvironment *env,
                                          finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -782,6 +946,14 @@ static struct finExecSysFuncRegItem _funcRegItem_named_color = {
     /*._description  =*/ QString("Return color value by name."),
 };
 
+/*!
+ *  \brief Read figure configuration by name.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_read_fig_config(finExecFunction *self, finExecEnvironment *env,
                                              finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -868,6 +1040,14 @@ static struct finExecSysFuncRegItem _funcRegItem_read_fig_config = {
     /*._description  =*/ QString("Read figure configuration by name."),
 };
 
+/*!
+ *  \brief Write figure configuration by name.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_write_fig_config(finExecFunction *self, finExecEnvironment *env,
                                               finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -970,6 +1150,14 @@ static struct finExecSysFuncRegItem _funcRegItem_write_fig_config = {
     /*._description  =*/ QString("Write figure configuration by name."),
 };
 
+/*!
+ *  \brief Read graph configuration by name.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_read_graph_config(finExecFunction *self, finExecEnvironment *env,
                                                finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -1197,6 +1385,14 @@ static struct finExecSysFuncRegItem _funcRegItem_read_graph_config = {
     /*._description  =*/ QString("Read graph configuration by name."),
 };
 
+/*!
+ *  \brief Write graph configuration by name.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_write_graph_config(finExecFunction *self, finExecEnvironment *env,
                                                 finExecMachine *machine, finExecFlowControl *flowctl)
 {

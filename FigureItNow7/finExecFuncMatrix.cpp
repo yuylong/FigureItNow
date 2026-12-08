@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finExecFuncMatrix.cpp
+ *  \brief Implementation of FIN built-in array and matrix functions.
+ *
+ *  Implements system functions that construct arrays, query their dimensions, and perform matrix operations used
+ *  by FIN scripts.
+ */
+
 #include "finExecFunction.h"
 
 #include <qmath.h>
@@ -18,6 +25,14 @@
 
 static QString _defFuncCtg("Matrix");
 
+/*!
+ *  \brief Generate an N-dimension array/vector with the given arguments.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array(finExecFunction *self, finExecEnvironment *env,
                                    finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -88,6 +103,15 @@ static struct finExecSysFuncRegItem _funcRegItem_vector = {
 };
 
 
+/*!
+ *  \brief Generate a matrix whose size is (row x col). The elements are given in the argument list following row and
+ *         col.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_matrix(finExecFunction *self, finExecEnvironment *env,
                                     finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -170,6 +194,14 @@ static struct finExecSysFuncRegItem _funcRegItem_matrix = {
                                  "list following row and col."),
 };
 
+/*!
+ *  \brief Convert the given matrix into an array/vector.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_matrix2array(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -213,6 +245,14 @@ static struct finExecSysFuncRegItem _funcRegItem_matrix2vector = {
     /*._description  =*/ QString("Convert the given matrix into a vector/array."),
 };
 
+/*!
+ *  \brief Picks a sub-array from the given array.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_cut(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -269,6 +309,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_cut = {
     ._description  = QString("Get a lower dimensioned vector from the given vector."),
 };
 
+/*!
+ *  \brief Joins several arrays or vectors into a unified one.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_join(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -320,6 +368,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_join = {
     ._description  = QString("Join several vectors/arrays into a unified one."),
 };
 
+/*!
+ *  \brief Returns the size of the given array.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_size(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -359,6 +415,14 @@ static struct finExecSysFuncRegItem _funcRegItem_array_size = {
     ._description  = QString("Get the size of the given array."),
 };
 
+/*!
+ *  \brief Returns a new array whose elements are the negative of the corresponding elements of the given array.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_neg(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -407,6 +471,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_neg = {
     ._description  = QString("Returns a reversed copy of the given vector."),
 };
 
+/*!
+ *  \brief Returns a new array whose elements are the sums of the corresponding elements of the two given arrays.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_add(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -456,6 +528,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_add = {
     ._description  = QString("Returns the summation of the two given vectors."),
 };
 
+/*!
+ *  \brief Returns a new array whose elements are the differences of the corresponding elements of the two given arrays.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_sub(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -505,6 +585,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_sub = {
     ._description  = QString("Returns the difference of the two given vectors."),
 };
 
+/*!
+ *  \brief Returns the summation of all elements in the given array.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_sum(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -543,6 +631,14 @@ static struct finExecSysFuncRegItem _funcRegItem_array_sum = {
     ._description  = QString("Returns the summation of all elements in the given array."),
 };
 
+/*!
+ *  \brief Returns the average value of all elements in the given array.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_array_avg(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -581,6 +677,14 @@ static struct finExecSysFuncRegItem _funcRegItem_array_avg = {
     ._description  = QString("Returns the average value of all elements in the given array."),
 };
 
+/*!
+ *  \brief Returns the dimension of the given vector.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_vec_dim(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -659,6 +763,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_norm = {
     /*._description  =*/ QString("Returns the Euclidean norm (L2) of the given vector."),
 };
 
+/*!
+ *  \brief Returns the L1 norm of the given vector.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_vec_norm_1(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -697,6 +809,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_norm_1 = {
     /*._description  =*/ QString("Returns the L1 norm of the given vector."),
 };
 
+/*!
+ *  \brief Returns the Lp norm of the given vector with order p.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_vec_norm_p(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -736,6 +856,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_norm_p = {
     /*._description  =*/ QString("Returns the Lp norm of the given vector with order p."),
 };
 
+/*!
+ *  \brief Returns the infinity norm (max absolute value) of the given vector.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_vec_norm_inf(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -774,6 +902,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_norm_inf = {
     /*._description  =*/ QString("Returns the infinity norm (max absolute value) of the given vector."),
 };
 
+/*!
+ *  \brief Returns a normalized copy of the given vector.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_vec_normalize(finExecFunction *self, finExecEnvironment *env,
                                            finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -812,6 +948,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_normalize = {
     /*._description  =*/ QString("Returns a normalized copy of the given vector."),
 };
 
+/*!
+ *  \brief Returns the dot product of two vectors.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_vec_dot(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -851,6 +995,14 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_dot = {
     /*._description  =*/ QString("Returns the dot product of two vectors."),
 };
 
+/*!
+ *  \brief Returns the transpose of the given matrix.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_mat_transpose(finExecFunction *self, finExecEnvironment *env,
                                            finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -889,6 +1041,14 @@ static struct finExecSysFuncRegItem _funcRegItem_mat_transpose = {
     /*._description  =*/ QString("Returns the transpose of the given matrix."),
 };
 
+/*!
+ *  \brief Returns a new matrix which is the element-wise sum of the two given matrices.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_mat_add(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -928,6 +1088,14 @@ static struct finExecSysFuncRegItem _funcRegItem_mat_add = {
     /*._description  =*/ QString("Returns a new matrix which is the element-wise sum of the two given matrices."),
 };
 
+/*!
+ *  \brief Returns a new matrix which is the element-wise difference of the two given matrices.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_mat_sub(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -967,6 +1135,14 @@ static struct finExecSysFuncRegItem _funcRegItem_mat_sub = {
     /*._description  =*/ QString("Returns a new matrix which is the element-wise difference of the two given matrices."),
 };
 
+/*!
+ *  \brief Returns the matrix product of the two given matrices.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_mat_dot(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {

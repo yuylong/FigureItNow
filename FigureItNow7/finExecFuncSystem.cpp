@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finExecFuncSystem.cpp
+ *  \brief Implementation of FIN built-in system control functions.
+ *
+ *  Implements system functions that invoke user functions, access extended arguments, inspect the call stack, and
+ *  print values, providing runtime control facilities for FIN scripts.
+ */
+
 #include "finExecFunction.h"
 
 #include <QDebug>
@@ -18,6 +25,14 @@
 
 static QString _defFuncCtg("System");
 
+/*!
+ *  \brief Invoke a given function along with a sequence of arguments.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_run_function(finExecFunction *self, finExecEnvironment *env,
                                           finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -51,6 +66,14 @@ static struct finExecSysFuncRegItem _funcRegItem_run_function = {
     /*._description  =*/ QString("Invoke a given function along with a sequence of arguments."),
 };
 
+/*!
+ *  \brief Get the extended variable at the given index of the current function invocation.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_ext_arg(finExecFunction *self, finExecEnvironment *env,
                                      finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -82,6 +105,14 @@ static struct finExecSysFuncRegItem _funcRegItem_ext_arg = {
     /*._description  =*/ QString("Get the extended variable at the given index of the current function invocation."),
 };
 
+/*!
+ *  \brief Get the number of extended arguments of the current function invocation.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_ext_arg_count(finExecFunction *self, finExecEnvironment *env,
                                            finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -112,6 +143,14 @@ static struct finExecSysFuncRegItem _funcRegItem_ext_arg_count = {
     /*._description  =*/ QString("Get the number of extended arguments of the current function invocation."),
 };
 
+/*!
+ *  \brief Get the number of functions in call stack of the current function invocation.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_call_stack_count(finExecFunction *self, finExecEnvironment *env,
                                               finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -143,6 +182,14 @@ static struct finExecSysFuncRegItem _funcRegItem_call_stack_count = {
     /*._description  =*/ QString("Get the number of functions in call stack of the current function invocation."),
 };
 
+/*!
+ *  \brief Get function names in current call stack as a string array variable.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_call_stack(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -200,6 +247,11 @@ enum _finDebugLevel {
     _DBGLVL_ERROR,
 };
 
+/*!
+ *  \brief Selects the Qt debug stream that matches an output level.
+ *  \param dbglevel  Output level that selects the Qt logging category.
+ *  \return Debug stream bound to the requested output level.
+ */
 static inline QDebug _sysfunc_print_base_getOutStream(_finDebugLevel dbglevel)
 {
     switch ( dbglevel ) {
@@ -221,6 +273,12 @@ static inline QDebug _sysfunc_print_base_getOutStream(_finDebugLevel dbglevel)
     }
 }
 
+/*!
+ *  \brief Writes one variable to a debug stream, recursing into arrays and links.
+ *  \param outstm  Debug stream that receives the formatted value.
+ *  \param var  Variable to print.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static inline finErrorCode _sysfunc_print_base_printProcess(QDebug &outstm, finExecVariable *var)
 {
     if ( var == nullptr )
@@ -259,6 +317,15 @@ static inline finErrorCode _sysfunc_print_base_printProcess(QDebug &outstm, finE
     return finErrorKits::EC_SUCCESS;
 }
 
+/*!
+ *  \brief Prints all extended arguments to Qt logging at the given output level.
+ *  \param dbglevel  Output level that selects the Qt logging category.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_print_base(_finDebugLevel dbglevel, finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -281,6 +348,14 @@ static finErrorCode _sysfunc_print_base(_finDebugLevel dbglevel, finExecFunction
     return finErrorKits::EC_SUCCESS;
 }
 
+/*!
+ *  \brief Prints all extended arguments to the standard output at the INFO level.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_print_info(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -309,6 +384,14 @@ static struct finExecSysFuncRegItem _funcRegItem_print_info = {
                              "allowed contains multiple variables to print."),
 };
 
+/*!
+ *  \brief Prints all extended arguments to the standard output at the WARNING level.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_print_warn(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -326,6 +409,14 @@ static struct finExecSysFuncRegItem _funcRegItem_print_warn = {
                              "allowed contains multiple variables to print."),
 };
 
+/*!
+ *  \brief Prints all extended arguments to the standard output at the ERROR level.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_print_err(finExecFunction *self, finExecEnvironment *env,
                                        finExecMachine *machine, finExecFlowControl *flowctl)
 {

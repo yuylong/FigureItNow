@@ -6,6 +6,13 @@
  * Copyright(c) 2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finUiLanguageManager.cpp
+ *  \brief Implementation of the UI language manager singleton.
+ *
+ *  Loads embedded Qt and application translations, persists the selected language through
+ *  QSettings, and applies either the saved language or the system locale at startup.
+ */
+
 #include <QCoreApplication>
 #include <QLibraryInfo>
 #include <QLocale>

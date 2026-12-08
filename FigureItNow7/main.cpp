@@ -33,12 +33,16 @@
 
 #ifdef Q_OS_WIN
 /*!
- * \brief Writes every Qt log record as UTF-8 instead of the local 8-bit code page.
+ *  \brief Writes every Qt log record as UTF-8 instead of the local 8-bit code page.
  *
- * Qt's default Windows handler falls back to the active ANSI code page (for example GBK) when
- * stderr is a pipe or a file, which garbles translated messages once they are no longer pure
- * ASCII. Writing UTF-8 bytes directly, together with the UTF-8 console code page installed by
- * _setupUtf8Console(), keeps the text readable in consoles, pipes and redirected files alike.
+ *  Qt's default Windows handler falls back to the active ANSI code page (for example GBK) when
+ *  stderr is a pipe or a file, which garbles translated messages once they are no longer pure
+ *  ASCII. Writing UTF-8 bytes directly, together with the UTF-8 console code page installed by
+ *  _setupUtf8Console(), keeps the text readable in consoles, pipes and redirected files alike.
+ *
+ *  \param type  Severity of the log record.
+ *  \param context  Source and category context of the record, unused here.
+ *  \param msg  Message text to write.
  */
 static void _utf8MessageHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
 {
@@ -67,7 +71,7 @@ static void _utf8MessageHandler(QtMsgType type, const QMessageLogContext &contex
 }
 
 /*!
- * \brief Switches the console to UTF-8 and installs the UTF-8 message handler.
+ *  \brief Switches the console to UTF-8 and installs the UTF-8 message handler.
  */
 static void _setupUtf8Console()
 {

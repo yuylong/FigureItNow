@@ -3,7 +3,14 @@
  * See LICENSE file for detail.
  *
  * Author: Yulong Yu, Jan 11th, 2017
- * Copyright(c) 2015-2025 Yulong Yu. All rights reserved.
+ * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
+ */
+
+/*! \file finExecFuncFile.cpp
+ *  \brief Implementation of FIN built-in file operation functions.
+ *
+ *  Implements system functions that load images and numerical data from files, with relative paths resolved
+ *  against the directory of the running script.
  */
 
 #include "finExecFunction.h"
@@ -20,6 +27,15 @@
 
 static QString _defFuncCtg("File Operations");
 
+/*!
+ *  \brief Load an image from the given file path. A relative path is resolved against the directory of the running
+ *         script.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_load_image(finExecFunction *self, finExecEnvironment *env,
                                         finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -63,6 +79,17 @@ static struct finExecSysFuncRegItem _funcRegItem_load_image = {
                                  "directory of the running script."),
 };
 
+/*!
+ *  \brief Load a numerical array from a Comma-Separated Values (CSV) file. The returned array may be one or two
+ *         dimensions based on the number of rows or columns in the file. A NULL item will be placed if the
+ *         corresponding data item is not a number. A relative path is resolved against the directory of the running
+ *         script.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_load_numerical_csv(finExecFunction *self, finExecEnvironment *env,
                                                 finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -126,6 +153,16 @@ static struct finExecSysFuncRegItem _funcRegItem_load_numerical_csv = {
                                  "path is resolved against the directory of the running script."),
 };
 
+/*!
+ *  \brief Load a text array from a Comma-Separated Values (CSV) file. The returned array may be one or two dimensions
+ *         based on the number of rows or columns in the file. A relative path is resolved against the directory of the
+ *         running script.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_load_string_csv(finExecFunction *self, finExecEnvironment *env,
                                              finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -188,6 +225,18 @@ static struct finExecSysFuncRegItem _funcRegItem_load_string_csv = {
                                  "relative path is resolved against the directory of the running script."),
 };
 
+/*!
+ *  \brief Load an array from a Comma-Separated Values (CSV) file. The returned array may be one or two dimensions based
+ *         on the number of rows or columns in the file. The data type of each array item depends on the contents of the
+ *         corresponding data item in the file. If the data is a number, the data item will be set as a numerical
+ *         variable; otherwise, a string variable or a NULL variable will be set. A relative path is resolved against
+ *         the directory of the running script.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_load_auto_csv(finExecFunction *self, finExecEnvironment *env,
                                            finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -253,6 +302,16 @@ static struct finExecSysFuncRegItem _funcRegItem_load_auto_csv = {
                                  "path is resolved against the directory of the running script."),
 };
 
+/*!
+ *  \brief Save a numerical array to a Comma-Separated Values (CSV) file. A NULL item will be placed if the
+ *         corresponding data item is not a number. A relative path is resolved against the directory of the running
+ *         script.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_save_numerical_csv(finExecFunction *self, finExecEnvironment *env,
                                                 finExecMachine *machine, finExecFlowControl *flowctl)
 {
@@ -300,6 +359,16 @@ static struct finExecSysFuncRegItem _funcRegItem_save_numerical_csv = {
                                  "against the directory of the running script."),
 };
 
+/*!
+ *  \brief Save a string array to a Comma-Separated Values (CSV) file. If an array item is not string, it will be
+ *         converted to string if possible before write into the file. A relative path is resolved against the directory
+ *         of the running script.
+ *  \param self  The executing function object.
+ *  \param env  Evaluation environment that holds the arguments.
+ *  \param machine  Execution machine that runs the script.
+ *  \param flowctl  Flow control that receives the next-flow and return-value state.
+ *  \return \ref finErrorKits::EC_SUCCESS on success, otherwise an error code.
+ */
 static finErrorCode _sysfunc_save_auto_csv(finExecFunction *self, finExecEnvironment *env,
                                            finExecMachine *machine, finExecFlowControl *flowctl)
 {

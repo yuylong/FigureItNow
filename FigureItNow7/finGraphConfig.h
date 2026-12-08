@@ -6,6 +6,13 @@
  * Copyright(c) 2017-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finGraphConfig.h
+ *  \brief Declaration of the graph panel and coordinate mapping configuration.
+ *
+ *  This file declares finGraphConfig, which stores panel size, background, origin, axis settings,
+ *  coordinate transforms, and painter render hints.
+ */
+
 #ifndef FINGRAPHCONFIG_H
 #define FINGRAPHCONFIG_H
 

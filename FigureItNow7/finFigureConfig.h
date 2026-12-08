@@ -6,6 +6,13 @@
  * Copyright(c) 2015-2026 Yulong Yu. All rights reserved.
  */
 
+/*! \file finFigureConfig.h
+ *  \brief Declaration of the figure appearance configuration.
+ *
+ *  This file declares finFigureConfig, which stores border, filling, arrow, and text styles used
+ *  when figure objects are rendered.
+ */
+
 #ifndef FINFIGURECONFIG_H
 #define FINFIGURECONFIG_H
 
