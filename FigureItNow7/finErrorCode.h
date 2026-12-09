@@ -126,7 +126,7 @@ public:
     static bool isErrorResult(enum ErrorCode errcode);
 
 private:
-    static QString _defErrorString;
+    static QString _defErrorString; //!< Fallback description returned for unknown error codes.
 };
 
 /*! \typedef finErrorCode

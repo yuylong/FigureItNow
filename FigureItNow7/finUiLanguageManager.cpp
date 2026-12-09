@@ -29,11 +29,13 @@ static const char *_TRANS_FALLBACK_FILE = "figureitnow7_en_US";
 
 
 /*!
- * \brief Builds a QSettings object pointing to the application INI file.
+ *  \brief Builds a QSettings object pointing to the application INI file.
  *
- * The path is QStandardPaths::AppConfigLocation + "/FigureItNow7.ini", for example
- * "%APPDATA%\\FigureItNow\\FigureItNow7.ini" on Windows and "~/.config/FigureItNow/FigureItNow7.ini" on Linux.
- * QSettings is neither copyable nor movable, so the caller owns the returned object.
+ *  The path is QStandardPaths::AppConfigLocation + "/FigureItNow7.ini", for example
+ *  "%APPDATA%\\FigureItNow\\FigureItNow7.ini" on Windows and "~/.config/FigureItNow/FigureItNow7.ini" on
+ *  Linux. QSettings is neither copyable nor movable, so the caller owns the returned object.
+ *
+ *  \return Newly allocated settings object for the application INI file.
  */
 static QSettings *_createSettings()
 {
@@ -143,13 +145,6 @@ QString finUiLanguageManager::getSettingsFilePath() const
     return path;
 }
 
-/*!
- * \brief Replaces the installed translators with the ones matching the given language.
- *
- * Both QCoreApplication::removeTranslator() and QCoreApplication::installTranslator() post a
- * QEvent::LanguageChange to every existing widget, which is where the widgets retranslate themselves. During the
- * start up no widget exists yet, so the first call just makes the translations available.
- */
 void finUiLanguageManager::_installTranslators(Language lang)
 {
     QCoreApplication *app = QCoreApplication::instance();
@@ -192,12 +187,6 @@ void finUiLanguageManager::_installTranslators(Language lang)
         app->installTranslator(this->_appTranslator);
 }
 
-/*!
- * \brief Writes the selected language into the settings file, so that the next start uses it again.
- *
- * LANG_SYSTEM is stored as "no value" rather than as an explicit "system" marker: the application then follows
- * the system locale, including later changes of it.
- */
 void finUiLanguageManager::_saveLanguage(Language lang) const
 {
     QSettings *settings = _createSettings();

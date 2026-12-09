@@ -57,33 +57,89 @@ public:
         QString nativeName;      //!< The name written in its own language; empty for LANG_SYSTEM.
     };
 
+    /*!
+     *  \brief Returns the process-wide language manager instance, creating it on first use.
+     *
+     *  The instance must be requested after QApplication has been constructed, because it installs the
+     *  translators into the application object.
+     *
+     *  \return The shared language manager singleton.
+     */
     static finUiLanguageManager *getInstance();
 
+    /*!
+     *  \brief Returns the UI languages offered to the user, in menu order.
+     *  \return List of language descriptors beginning with \ref LANG_SYSTEM.
+     */
     static const QList<LanguageInfo> &getAvailableLanguages();
+
+    /*!
+     *  \brief Returns the locale code of a language.
+     *  \param lang  Language whose locale code should be returned.
+     *  \return Locale code such as \c "zh_CN", or an empty string for \ref LANG_SYSTEM and unknown values.
+     */
     static QString getLanguageCode(Language lang);
+
+    /*!
+     *  \brief Resolves a locale code back to a language value.
+     *  \param code  Locale code to resolve.
+     *  \return Matching language, or \ref LANG_SYSTEM when \a code is empty or unknown.
+     */
     static Language getLanguageFromCode(const QString &code);
 
+    /*! \brief Returns the language currently applied to the application. */
     Language getLanguage() const;
+    /*! \brief Returns the language persisted in the settings file. */
     Language getSavedLanguage() const;
 
+    /*!
+     *  \brief Applies a language immediately and stores it in the settings file.
+     *
+     *  Emits QEvent::LanguageChange so that widgets can retranslate themselves.
+     *
+     *  \param lang  Language to apply.
+     */
     void applyLanguage(Language lang);
+    /*! \brief Applies the language read from the settings file, falling back to the system locale. */
     void applySavedLanguage();
 
+    /*! \brief Returns the path of the INI file that stores the selected language. */
     QString getSettingsFilePath() const;
 
 private:
+    /*! \brief Constructs the manager with no language applied. */
     explicit finUiLanguageManager();
+    /*! \brief Removes the installed translators and releases them. */
     ~finUiLanguageManager();
 
+    /*! \brief Copy construction is disabled because the manager is a singleton. */
     finUiLanguageManager(const finUiLanguageManager &other) = delete;
+    /*! \brief Copy assignment is disabled because the manager is a singleton. */
     finUiLanguageManager &operator=(const finUiLanguageManager &other) = delete;
 
+    /*!
+     *  \brief Installs the Qt and application translators for a language.
+     *
+     *  Both QCoreApplication::removeTranslator() and QCoreApplication::installTranslator() post a
+     *  QEvent::LanguageChange to every existing widget, which is where the widgets retranslate themselves.
+     *  During startup no widget exists yet, so the first call only makes the translations available.
+     *
+     *  \param lang  Language whose translations should be loaded.
+     */
     void _installTranslators(Language lang);
+    /*!
+     *  \brief Persists a language selection in the settings file.
+     *
+     *  \ref LANG_SYSTEM is stored as "no value" rather than as an explicit "system" marker, so that the
+     *  application keeps following the system locale, including later changes of it.
+     *
+     *  \param lang  Language to store.
+     */
     void _saveLanguage(Language lang) const;
 
-    QTranslator *_qtTranslator;
-    QTranslator *_appTranslator;
-    Language _language;
+    QTranslator *_qtTranslator; //!< Translator for the Qt base translations, or \c nullptr when not installed.
+    QTranslator *_appTranslator; //!< Translator for the application translations, or \c nullptr when not installed.
+    Language _language;         //!< Language currently applied to the application.
 };
 
 #endif // FINUILANGUAGEMANAGER_H
