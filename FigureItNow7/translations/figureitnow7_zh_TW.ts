@@ -579,6 +579,11 @@
             <translation>未知錯誤</translation>
         </message>
         <message>
+            <location filename="../finExecMachine.cpp" line="259" />
+            <source>Function cannot be executed: %1</source>
+            <translation>函式無法執行：%1</translation>
+        </message>
+        <message>
             <location filename="../finExecMachine.cpp" line="271" />
             <source>Unimplemented syntax type.</source>
             <translation>未實現的語法類型。</translation>

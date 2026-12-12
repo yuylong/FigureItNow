@@ -282,7 +282,11 @@ static finErrorCode _sysfunc_array_cut(finExecFunction *self, finExecEnvironment
     if ( retvar == nullptr )
         return finErrorKits::EC_OUT_OF_MEMORY;
 
-    finExecAlg::varArrayCut(aryvar, from, to, retvar.get());
+    try {
+        finExecAlg::varArrayCut(aryvar, from, to, retvar.get());
+    } catch ( const finException &e ) {
+        return e.getErrorCode();
+    }
 
     retvar->clearLeftValue();
     retvar->setWriteProtected();

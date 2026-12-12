@@ -243,7 +243,23 @@ finErrorCode finExecMachine::execute()
     // discard the compile-stage diagnostics recorded by compile(). Execution errors append to
     // the same list so consumers see one combined, ordered report per run.
     finExecFlowControl flowctl;
-    finErrorCode errcode = this->instantExecute(this->_synTree->getRootNode(), this->_baseEnv, &flowctl);
+    finErrorCode errcode;
+    // Last-resort guard: everything below should report failures through error codes, but an internal
+    // finException that escapes any of them must still end this run as an execution error.
+    try {
+        errcode = this->instantExecute(this->_synTree->getRootNode(), this->_baseEnv, &flowctl);
+    } catch ( const finException &e ) {
+        QString errdesc = e.getErrorDescription();
+        if ( errdesc.isEmpty() ) {
+            const QString *codesc = finErrorKits::errcodeToString(e.getErrorCode());
+            if ( codesc != nullptr )
+                errdesc = *codesc;
+        }
+        this->appendExecutionOutput(finSyntaxError::LV_ERROR, nullptr,
+                                    QObject::tr("Function cannot be executed: %1").arg(errdesc));
+        flowctl.releaseReturnVariable();
+        return e.getErrorCode();
+    }
     if ( finErrorKits::isErrorResult(errcode) )
         return errcode;
 

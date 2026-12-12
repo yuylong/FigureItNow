@@ -579,6 +579,11 @@
             <translation>不明なエラー</translation>
         </message>
         <message>
+            <location filename="../finExecMachine.cpp" line="259" />
+            <source>Function cannot be executed: %1</source>
+            <translation>関数を実行できません：%1</translation>
+        </message>
+        <message>
             <location filename="../finExecMachine.cpp" line="271" />
             <source>Unimplemented syntax type.</source>
             <translation>未実装の構文タイプです。</translation>

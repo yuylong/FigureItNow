@@ -579,6 +579,11 @@
             <translation>Unknown error</translation>
         </message>
         <message>
+            <location filename="../finExecMachine.cpp" line="259" />
+            <source>Function cannot be executed: %1</source>
+            <translation>Function cannot be executed: %1</translation>
+        </message>
+        <message>
             <location filename="../finExecMachine.cpp" line="271" />
             <source>Unimplemented syntax type.</source>
             <translation>Unimplemented syntax type.</translation>

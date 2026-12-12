@@ -337,7 +337,14 @@ finExecFunction::execUserFunction(finExecEnvironment *env, finExecMachine *machi
 finErrorCode
 finExecFunction::execSysFunction(finExecEnvironment *env, finExecMachine *machine, finExecFlowControl *flowctl)
 {
-    return this->_u._funcCall(this, env, machine, flowctl);
+    // A system function reports failure by returning an error code. The libraries it calls signal invalid
+    // arguments by throwing finException, so convert that here instead of letting it escape to the caller:
+    // the interpreter then reports a normal execution error rather than terminating the process.
+    try {
+        return this->_u._funcCall(this, env, machine, flowctl);
+    } catch ( const finException &e ) {
+        return e.getErrorCode();
+    }
 }
 
 QString finExecFunction::getExtArgPrefix()
