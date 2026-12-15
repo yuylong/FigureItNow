@@ -123,13 +123,13 @@ public:
      *  \brief Set the panel size and background color.
      */
     ///@{
-    /*! \brief Sets the panel size in pixels. */
+    /*! \brief Sets the panel size in pixels; throws if either dimension is not positive. */
     void setPanelPixelSize(const QSizeF &size);
-    /*! \brief Sets the panel width in pixels. */
+    /*! \brief Sets the panel width in pixels; throws if \a width is not positive. */
     void setPanelPixelWidth(double width);
-    /*! \brief Sets the panel height in pixels. */
+    /*! \brief Sets the panel height in pixels; throws if \a height is not positive. */
     void setPanelPixelHeight(double height);
-    /*! \brief Sets the panel size in pixels. */
+    /*! \brief Sets the panel size in pixels; throws if either dimension is not positive. */
     void setPanelPixelSize(double sizex, double sizey);
     /*! \brief Sets the panel background color. */
     void setBackgroundColor(const QColor &color);
@@ -147,7 +147,7 @@ public:
     void setOriginPixelPointY(double pty);
     /*! \brief Sets the pixel position of the script coordinate origin. */
     void setOriginPixelPoint(double ptx, double pty);
-    /*! \brief Sets the pixel length of one unit on the x/y axes. */
+    /*! \brief Sets the pixel length of one unit on the x/y axes; throws if \a size is not positive. */
     void setAxisUnitPixelSize(double size);
     /*! \brief Sets the radian direction angle of the z axis in the pixel plane. */
     void setAxisRadZ(double rad);

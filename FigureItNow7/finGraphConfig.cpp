@@ -159,21 +159,33 @@ QPainter::RenderHints finGraphConfig::getRenderHints() const
 
 void finGraphConfig::setPanelPixelSize(const QSizeF &size)
 {
+    if ( size.width() <= 0.0 || size.height() <= 0.0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Panel size must be positive.");
+
     this->_panelSize = size;
 }
 
 void finGraphConfig::setPanelPixelWidth(double width)
 {
+    if ( width <= 0.0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Panel width must be positive.");
+
     this->_panelSize.setWidth(width);
 }
 
 void finGraphConfig::setPanelPixelHeight(double height)
 {
+    if ( height <= 0.0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Panel height must be positive.");
+
     this->_panelSize.setHeight(height);
 }
 
 void finGraphConfig::setPanelPixelSize(double sizex, double sizey)
 {
+    if ( sizex <= 0.0 || sizey <= 0.0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Panel size must be positive.");
+
     this->_panelSize.setWidth(sizex);
     this->_panelSize.setHeight(sizey);
 }
@@ -206,6 +218,9 @@ void finGraphConfig::setOriginPixelPoint(double ptx, double pty)
 
 void finGraphConfig::setAxisUnitPixelSize(double size)
 {
+    if ( size <= 0.0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Axis unit size must be positive.");
+
     this->_axisUnitSize = size;
 }
 
