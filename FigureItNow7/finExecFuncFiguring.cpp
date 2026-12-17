@@ -1308,8 +1308,6 @@ static finErrorCode _sysfunc_read_graph_config(finExecFunction *self, finExecEnv
             cfgvalue->setType(finExecVariable::TP_STRING);
             cfgvalue->setStringValue(actname);
         }
-        cfgvalue->setType(finExecVariable::TP_NUMERIC);
-        cfgvalue->setNumericValue(affinetrans->getActionCount());
     } else if ( QString::compare(cfgname, "affine_trans_act_arg") == 0 ) {
         if ( graphconfig->getTransformType() != finGraphTrans::TP_AFFINE ) {
             delete cfgvalue;
@@ -1350,20 +1348,17 @@ static finErrorCode _sysfunc_read_graph_config(finExecFunction *self, finExecEnv
                 return finErrorKits::EC_INVALID_PARAM;
             }
             finGraphTransAffine::ActionType action = affinetrans->getActionAt(idx)._type;
-            finExecVariable *subitem = cfgvalue->getVariableItemAt(idx);
             if ( action == finGraphTransAffine::AT_ROTATE ) {
-                subitem->setType(finExecVariable::TP_NUMERIC);
-                subitem->setNumericValue(affinetrans->getActionAt(idx)._arg1);
+                cfgvalue->setType(finExecVariable::TP_NUMERIC);
+                cfgvalue->setNumericValue(affinetrans->getActionAt(idx)._arg1);
             } else {
-                subitem->preallocArrayLength(2);
-                subitem->getVariableItemAt(0)->setType(finExecVariable::TP_NUMERIC);
-                subitem->getVariableItemAt(0)->setNumericValue(affinetrans->getActionAt(idx)._arg1);
-                subitem->getVariableItemAt(1)->setType(finExecVariable::TP_NUMERIC);
-                subitem->getVariableItemAt(1)->setNumericValue(affinetrans->getActionAt(idx)._arg2);
+                cfgvalue->preallocArrayLength(2);
+                cfgvalue->getVariableItemAt(0)->setType(finExecVariable::TP_NUMERIC);
+                cfgvalue->getVariableItemAt(0)->setNumericValue(affinetrans->getActionAt(idx)._arg1);
+                cfgvalue->getVariableItemAt(1)->setType(finExecVariable::TP_NUMERIC);
+                cfgvalue->getVariableItemAt(1)->setNumericValue(affinetrans->getActionAt(idx)._arg2);
             }
         }
-        cfgvalue->setType(finExecVariable::TP_NUMERIC);
-        cfgvalue->setNumericValue(affinetrans->getActionCount());
     } else {
         delete cfgvalue;
         return finErrorKits::EC_INVALID_PARAM;
