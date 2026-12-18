@@ -1250,6 +1250,7 @@ finErrorCode finExecMachine::instExecJumpGoto(finSyntaxNode *synnode, finExecFlo
     }
 
     flowctl->setGotoAndLabel(lbllexnode->getString());
+    flowctl->setFlowLexNode(lbllexnode);
     return finErrorKits::EC_SUCCESS;
 }
 
@@ -1374,6 +1375,7 @@ finErrorCode finExecMachine::instExecJumpConti(finSyntaxNode *synnode, finExecFl
         return finErrorKits::EC_NULL_POINTER;
 
     flowctl->setType(finExecFlowControl::TP_CONTINUE);
+    flowctl->setFlowLexNode(synnode->getCommandLexNode());
     return finErrorKits::EC_SUCCESS;
 }
 
@@ -1383,6 +1385,7 @@ finErrorCode finExecMachine::instExecJumpBreak(finSyntaxNode *synnode, finExecFl
         return finErrorKits::EC_NULL_POINTER;
 
     flowctl->setType(finExecFlowControl::TP_BREAK);
+    flowctl->setFlowLexNode(synnode->getCommandLexNode());
     return finErrorKits::EC_SUCCESS;
 }
 

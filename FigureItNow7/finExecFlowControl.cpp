@@ -17,10 +17,23 @@
 
 #include "finExecMachine.h"
 
+static QString finUnhandlableFlowDescription(finExecFlowControl::Type type, const QString &label)
+{
+    QString errstr = QString("Encounter unhandlable flow control.");
+    if ( type == finExecFlowControl::TP_GOTO )
+        errstr += QString(" Cannot resolve the target label '%1' in the reachable scope.").arg(label);
+    else if ( type == finExecFlowControl::TP_BREAK )
+        errstr += QString(" 'break' must be used inside a loop.");
+    else if ( type == finExecFlowControl::TP_CONTINUE )
+        errstr += QString(" 'continue' must be used inside a loop.");
+    return errstr;
+}
+
 finExecFlowControl::finExecFlowControl()
 {
     this->_type = finExecFlowControl::TP_NEXT;
     this->_label = QString();
+    this->_flowLexNode = nullptr;
     this->_retVar = nullptr;
 }
 
@@ -28,6 +41,7 @@ void finExecFlowControl::resetFlowControl()
 {
     this->_type = finExecFlowControl::TP_NEXT;
     this->_label = QString();
+    this->_flowLexNode = nullptr;
     this->releaseReturnVariable();
 }
 
@@ -38,6 +52,7 @@ void finExecFlowControl::copyFlowControl(finExecFlowControl *srcfc)
 
     this->_type = srcfc->getType();
     this->_label = srcfc->getGotoLabel();
+    this->_flowLexNode = srcfc->getFlowLexNode();
     this->_retVar = srcfc->getReturnVariable();
 }
 
@@ -62,6 +77,11 @@ QString finExecFlowControl::getGotoLabel() const
         return this->_label;
     else
         return QString();
+}
+
+finLexNode *finExecFlowControl::getFlowLexNode() const
+{
+    return this->_flowLexNode;
 }
 
 finExecVariable *finExecFlowControl::getReturnVariable()
@@ -109,8 +129,9 @@ finExecFlowControl::checkFlowForExpress(bool *goon, finLexNode *lexnode, finExec
     } else {
         if ( goon != nullptr )
             *goon = false;
-        if ( lexnode != nullptr && machine != nullptr )
-            machine->appendExecutionError(lexnode, QString("Encounter unhandlable flow control."));
+        finLexNode *errlex = (lexnode != nullptr ? lexnode : this->_flowLexNode);
+        if ( errlex != nullptr && machine != nullptr )
+            machine->appendExecutionError(errlex, finUnhandlableFlowDescription(this->_type, this->_label));
 
         this->releaseReturnVariable();
         return finErrorKits::EC_READ_ERROR;
@@ -137,8 +158,9 @@ finExecFlowControl::checkFlowForStatement(bool *goon, finLexNode *lexnode, finEx
     } else {
         if ( goon != nullptr )
             *goon = false;
-        if ( lexnode != nullptr && machine != nullptr )
-            machine->appendExecutionError(lexnode, QString("Encounter unhandlable flow control."));
+        finLexNode *errlex = (lexnode != nullptr ? lexnode : this->_flowLexNode);
+        if ( errlex != nullptr && machine != nullptr )
+            machine->appendExecutionError(errlex, finUnhandlableFlowDescription(this->_type, this->_label));
 
         this->releaseReturnVariable();
         return finErrorKits::EC_READ_ERROR;
@@ -166,8 +188,9 @@ finExecFlowControl::checkFlowForProgram(bool *goon, finLexNode *lexnode, finExec
     } else {
         if ( goon != nullptr )
             *goon = false;
-        if ( lexnode != nullptr && machine != nullptr )
-            machine->appendExecutionError(lexnode, QString("Encounter unhandlable flow control."));
+        finLexNode *errlex = (lexnode != nullptr ? lexnode : this->_flowLexNode);
+        if ( errlex != nullptr && machine != nullptr )
+            machine->appendExecutionError(errlex, finUnhandlableFlowDescription(this->_type, this->_label));
 
         this->releaseReturnVariable();
         return finErrorKits::EC_READ_ERROR;
@@ -184,10 +207,16 @@ void finExecFlowControl::setLabel(const QString &label)
     this->_label = label;
 }
 
+void finExecFlowControl::setFlowLexNode(finLexNode *lexnode)
+{
+    this->_flowLexNode = lexnode;
+}
+
 void finExecFlowControl::setFlowNext()
 {
     this->_type = finExecFlowControl::TP_NEXT;
     this->_label = QString();
+    this->_flowLexNode = nullptr;
 }
 
 void finExecFlowControl::setGotoAndLabel(const QString &label)

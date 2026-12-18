@@ -55,6 +55,7 @@ public:
 protected:
     Type _type;                 //!< Current control-transfer kind.
     QString _label;             //!< Target label used when _type == TP_GOTO.
+    finLexNode *_flowLexNode;   //!< Optional source location of the jump that produced this flow.
     finExecVariable *_retVar;   //!< Optional return value carried with TP_RETURN or expression results.
 
 public:
@@ -94,6 +95,9 @@ public:
 
     /*! \brief Returns the goto label when the current state is TP_GOTO; otherwise an empty string. */
     QString getGotoLabel() const;
+
+    /*! \brief Returns the source location of the jump that produced the current flow state, if any. */
+    finLexNode *getFlowLexNode() const;
 
     /*! \brief Returns whether the current state is TP_EXIT. */
     bool isFlowExit() const;
@@ -145,6 +149,9 @@ public:
 
     /*! \brief Sets the goto label payload. */
     void setLabel(const QString &label);
+
+    /*! \brief Sets the source location of the jump that produced the current flow state. */
+    void setFlowLexNode(finLexNode *lexnode);
 
     /*! \brief Resets the flow type to TP_NEXT and clears the goto label. */
     void setFlowNext();
