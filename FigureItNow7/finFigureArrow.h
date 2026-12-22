@@ -44,6 +44,7 @@ public:
     enum Type {
         TP_NONE,      //!< No arrowhead is drawn.
         TP_TRIANGLE,  //!< A closed triangular arrowhead is drawn.
+        TP_CIRCLE,    //!< A filled circular arrowhead is drawn.
     };
 
     /*! \name Type Helpers
@@ -60,8 +61,8 @@ public:
 
 protected:
     finFigureArrow::Type _type;  //!< Arrowhead shape.
-    double _rad;                  //!< Triangle opening angle in radians.
-    double _length;               //!< Arrowhead length in pixels.
+    double _rad;                  //!< Triangle opening angle in radians (unused by TP_CIRCLE).
+    double _length;               //!< Arrowhead length (or diameter for TP_CIRCLE) in pixels.
 
 public:
     /*! \brief Constructs a disabled arrow with default triangle dimensions. */
@@ -115,6 +116,14 @@ private:
     /*! \brief Appends a closed triangular arrowhead path to \a pathlist. */
     void getPixelPathTriangle(QList<finFigurePath> *pathlist, const QPointF &arwpt, const QPointF &prevpt,
                               const finFigureConfig *cfg) const;
+
+    /*! \brief Calculates the circular arrowhead's line-shrink distance. */
+    double lineShrinkLenCircle(const finFigureConfig *cfg) const;
+    /*! \brief Calculates the shortened endpoint for a circular arrowhead. */
+    QPointF lineShrinkPtCircle(const QPointF &prevpt, const QPointF &arwpt, const finFigureConfig *cfg) const;
+    /*! \brief Appends a filled circular arrowhead path to \a pathlist. */
+    void getPixelPathCircle(QList<finFigurePath> *pathlist, const QPointF &arwpt, const QPointF &prevpt,
+                            const finFigureConfig *cfg) const;
 };
 
 typedef finFigureArrow::Type finFigureArrowType;
