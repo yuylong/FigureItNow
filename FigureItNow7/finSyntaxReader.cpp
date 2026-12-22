@@ -1130,6 +1130,8 @@ void finSyntaxReader::recogFlowerBracketType()
 
 void finSyntaxReader::meshFlowerBracket()
 {
+    // Classify the flower bracket before checking the stack depth: a bare block used as the first
+    // statement has only the bracket node itself on the stack, and still needs to become TP_STATEMENT.
     this->recogFlowerBracketType();
 
     if ( this->_syntaxStack.count() < 2 )
