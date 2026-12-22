@@ -1130,10 +1130,10 @@ void finSyntaxReader::recogFlowerBracketType()
 
 void finSyntaxReader::meshFlowerBracket()
 {
+    this->recogFlowerBracketType();
+
     if ( this->_syntaxStack.count() < 2 )
         return;
-
-    this->recogFlowerBracketType();
 
     // Process F <- E{S}, where E <- E(E)
     finSyntaxNode *curtk = this->_syntaxStack.at(0);
