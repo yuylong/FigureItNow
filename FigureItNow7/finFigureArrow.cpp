@@ -10,7 +10,7 @@
  *  \brief Implementations of line-end arrowhead geometry and rendering paths.
  *
  *  Implements arrow type conversion, UI selector population, style derivation from figure
- *  configuration, line shortening, and pixel-space generation of triangular arrowhead paths.
+ *  configuration, line shortening, and pixel-space generation of arrowhead paths.
  */
 
 #include "finFigureArrow.h"
@@ -36,6 +36,10 @@ QString finFigureArrow::getTypeName(finFigureArrowType type)
       case finFigureArrow::TP_CIRCLE:
         return QString("circle");
         break;
+
+      case finFigureArrow::TP_SQUARE:
+        return QString("square");
+        break;
     }
     return QString();
 }
@@ -48,6 +52,8 @@ finFigureArrowType finFigureArrow::parseTypeString(const QString &str)
         return finFigureArrow::TP_TRIANGLE;
     else if ( QString::compare(str, QString("circle")) == 0 )
         return finFigureArrow::TP_CIRCLE;
+    else if ( QString::compare(str, QString("square")) == 0 )
+        return finFigureArrow::TP_SQUARE;
     else
         return finFigureArrow::TP_NONE;
 }
@@ -61,6 +67,7 @@ finErrorCode finFigureArrow::fillTypesInComboBox(QComboBox *cmbox)
     cmbox->addItem("none", QVariant("none"));
     cmbox->addItem("triangle", QVariant("triangle"));
     cmbox->addItem("circle", QVariant("circle"));
+    cmbox->addItem("square", QVariant("square"));
 
     return finErrorKits::EC_SUCCESS;
 }
@@ -173,6 +180,10 @@ finFigureArrow::lineShrinkPoint(const QPointF &arwpt, const QPointF &prevpt, con
         return this->lineShrinkPtCircle(prevpt, arwpt, cfg);
         break;
 
+      case finFigureArrow::TP_SQUARE:
+        return this->lineShrinkPtSquare(prevpt, arwpt, cfg);
+        break;
+
       default:
         return arwpt;
         break;
@@ -197,6 +208,10 @@ void finFigureArrow::getPixelPath(QList<finFigurePath> *pathlist,
 
       case finFigureArrow::TP_CIRCLE:
         this->getPixelPathCircle(pathlist, arwpt, prevpt, cfg);
+        break;
+
+      case finFigureArrow::TP_SQUARE:
+        this->getPixelPathSquare(pathlist, arwpt, prevpt, cfg);
         break;
 
       default:
@@ -277,6 +292,51 @@ void finFigureArrow::getPixelPathCircle(QList<finFigurePath> *pathlist,
     double radius = this->_length / 2.0;
     QPainterPath path;
     path.addEllipse(arwpt, radius, radius);
+
+    finFigurePath figpath;
+    figpath.setPen(this->getArrowPen(cfg));
+    figpath.setBrush(this->getArrowBrush(cfg));
+    figpath.setPath(path);
+    pathlist->append(figpath);
+}
+
+double finFigureArrow::lineShrinkLenSquare(const finFigureConfig *cfg) const
+{
+    Q_UNUSED(cfg);
+
+    return this->_length / 2.0;
+}
+
+QPointF
+finFigureArrow::lineShrinkPtSquare(const QPointF &prevpt, const QPointF &arwpt, const finFigureConfig *cfg) const
+{
+    double linelen = finFigureAlg::pointsDistance(prevpt, arwpt);
+    double shrinklen = this->lineShrinkLenSquare(cfg);
+    if ( shrinklen >= linelen )
+        return prevpt;
+
+    return finFigureAlg::movePointInside(arwpt, prevpt, shrinklen);
+}
+
+void finFigureArrow::getPixelPathSquare(QList<finFigurePath> *pathlist,
+                                        const QPointF &arwpt, const QPointF &prevpt,
+                                        const finFigureConfig *cfg) const
+{
+    double half = this->_length / 2.0;
+    QPointF dir(1.0, 0.0);
+    double linelen = finFigureAlg::pointsDistance(prevpt, arwpt);
+    if ( linelen > 0.0 )
+        dir = (arwpt - prevpt) / linelen;
+
+    QPointF halfdir = dir * half;
+    QPointF halfvrt = finFigureAlg::getVerticalVector(dir, half);
+
+    QPainterPath path;
+    path.moveTo(arwpt + halfdir + halfvrt);
+    path.lineTo(arwpt + halfdir - halfvrt);
+    path.lineTo(arwpt - halfdir - halfvrt);
+    path.lineTo(arwpt - halfdir + halfvrt);
+    path.lineTo(arwpt + halfdir + halfvrt);
 
     finFigurePath figpath;
     figpath.setPen(this->getArrowPen(cfg));
