@@ -40,6 +40,10 @@ QString finFigureArrow::getTypeName(finFigureArrowType type)
       case finFigureArrow::TP_SQUARE:
         return QString("square");
         break;
+
+      case finFigureArrow::TP_OPEN:
+        return QString("open");
+        break;
     }
     return QString();
 }
@@ -54,6 +58,8 @@ finFigureArrowType finFigureArrow::parseTypeString(const QString &str)
         return finFigureArrow::TP_CIRCLE;
     else if ( QString::compare(str, QString("square")) == 0 )
         return finFigureArrow::TP_SQUARE;
+    else if ( QString::compare(str, QString("open")) == 0 )
+        return finFigureArrow::TP_OPEN;
     else
         return finFigureArrow::TP_NONE;
 }
@@ -68,6 +74,7 @@ finErrorCode finFigureArrow::fillTypesInComboBox(QComboBox *cmbox)
     cmbox->addItem("triangle", QVariant("triangle"));
     cmbox->addItem("circle", QVariant("circle"));
     cmbox->addItem("square", QVariant("square"));
+    cmbox->addItem("open", QVariant("open"));
 
     return finErrorKits::EC_SUCCESS;
 }
@@ -184,6 +191,10 @@ finFigureArrow::lineShrinkPoint(const QPointF &arwpt, const QPointF &prevpt, con
         return this->lineShrinkPtSquare(prevpt, arwpt, cfg);
         break;
 
+      case finFigureArrow::TP_OPEN:
+        return this->lineShrinkPtOpen(prevpt, arwpt, cfg);
+        break;
+
       default:
         return arwpt;
         break;
@@ -212,6 +223,10 @@ void finFigureArrow::getPixelPath(QList<finFigurePath> *pathlist,
 
       case finFigureArrow::TP_SQUARE:
         this->getPixelPathSquare(pathlist, arwpt, prevpt, cfg);
+        break;
+
+      case finFigureArrow::TP_OPEN:
+        this->getPixelPathOpen(pathlist, arwpt, prevpt, cfg);
         break;
 
       default:
@@ -341,6 +356,54 @@ void finFigureArrow::getPixelPathSquare(QList<finFigurePath> *pathlist,
     finFigurePath figpath;
     figpath.setPen(this->getArrowPen(cfg));
     figpath.setBrush(this->getArrowBrush(cfg));
+    figpath.setPath(path);
+    pathlist->append(figpath);
+}
+
+double finFigureArrow::lineShrinkLenOpen(const finFigureConfig *cfg) const
+{
+    Q_UNUSED(cfg);
+
+    return 0.0;
+}
+
+QPointF
+finFigureArrow::lineShrinkPtOpen(const QPointF &prevpt, const QPointF &arwpt, const finFigureConfig *cfg) const
+{
+    double linelen = finFigureAlg::pointsDistance(prevpt, arwpt);
+    double shrinklen = this->lineShrinkLenOpen(cfg);
+    if ( shrinklen >= linelen )
+        return prevpt;
+
+    return finFigureAlg::movePointInside(arwpt, prevpt, shrinklen);
+}
+
+void finFigureArrow::getPixelPathOpen(QList<finFigurePath> *pathlist,
+                                      const QPointF &arwpt, const QPointF &prevpt,
+                                      const finFigureConfig *cfg) const
+{
+    QPointF back(1.0, 0.0);
+    double linelen = finFigureAlg::pointsDistance(prevpt, arwpt);
+    if ( linelen > 0.0 )
+        back = (prevpt - arwpt) / linelen;
+
+    double halfrad = this->_rad / 2.0;
+    double cs = cos(halfrad);
+    double sn = sin(halfrad);
+
+    QPointF vec1(back.x() * cs - back.y() * sn, back.x() * sn + back.y() * cs);
+    QPointF vec2(back.x() * cs + back.y() * sn, -back.x() * sn + back.y() * cs);
+    QPointF pt1 = arwpt + vec1 * this->_length;
+    QPointF pt2 = arwpt + vec2 * this->_length;
+
+    QPainterPath path;
+    path.moveTo(pt1);
+    path.lineTo(arwpt);
+    path.lineTo(pt2);
+
+    finFigurePath figpath;
+    figpath.setPen(this->getArrowPen(cfg));
+    figpath.setBrush(Qt::NoBrush);
     figpath.setPath(path);
     pathlist->append(figpath);
 }

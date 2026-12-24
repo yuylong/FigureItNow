@@ -46,6 +46,7 @@ public:
         TP_TRIANGLE,  //!< A closed triangular arrowhead is drawn.
         TP_CIRCLE,    //!< A filled circular arrowhead is drawn.
         TP_SQUARE,    //!< A filled square arrowhead aligned with the line is drawn.
+        TP_OPEN,      //!< An open arrowhead formed by two angled lines is drawn.
     };
 
     /*! \name Type Helpers
@@ -62,8 +63,8 @@ public:
 
 protected:
     finFigureArrow::Type _type;  //!< Arrowhead shape.
-    double _rad;                  //!< Triangle opening angle in radians (unused by TP_CIRCLE and TP_SQUARE).
-    double _length;               //!< Arrowhead length (diameter for TP_CIRCLE, side for TP_SQUARE) in pixels.
+    double _rad;                  //!< Opening angle in radians (unused by TP_CIRCLE and TP_SQUARE).
+    double _length;               //!< Arrowhead length in pixels (diameter for TP_CIRCLE, side for TP_SQUARE).
 
 public:
     /*! \brief Constructs a disabled arrow with default triangle dimensions. */
@@ -133,6 +134,14 @@ private:
     /*! \brief Appends a filled square arrowhead path to \a pathlist. */
     void getPixelPathSquare(QList<finFigurePath> *pathlist, const QPointF &arwpt, const QPointF &prevpt,
                             const finFigureConfig *cfg) const;
+
+    /*! \brief Calculates the open arrowhead's line-shrink distance. */
+    double lineShrinkLenOpen(const finFigureConfig *cfg) const;
+    /*! \brief Calculates the shortened endpoint for an open arrowhead. */
+    QPointF lineShrinkPtOpen(const QPointF &prevpt, const QPointF &arwpt, const finFigureConfig *cfg) const;
+    /*! \brief Appends an open arrowhead path made of two angled lines to \a pathlist. */
+    void getPixelPathOpen(QList<finFigurePath> *pathlist, const QPointF &arwpt, const QPointF &prevpt,
+                          const finFigureConfig *cfg) const;
 };
 
 typedef finFigureArrow::Type finFigureArrowType;
