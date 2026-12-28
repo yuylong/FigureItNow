@@ -2,6 +2,8 @@
 
 ![](FigureItNow7/icons/main-thumb.png)
 
+**Documentation:** [English Wiki](https://github.com/yuylong/FigureItNow/wiki/Home) | [简体中文 Wiki](https://github.com/yuylong/FigureItNow/wiki/Home-zh)
+
 FigureItNow (FIN) is a free application that draws mathematical figures with a well-defined scripting
 language. Instead of assembling a figure by hand in a mouse-driven editor, you describe it as a short
 piece of code, and the built-in compiler turns that code into a rendered figure.
