@@ -472,7 +472,8 @@ static struct finExecSysFuncRegItem _funcRegItem_vec_neg = {
     ._funcCall     = _sysfunc_array_neg,
     ._category     = _defFuncCtg,
     ._prototype    = QString("vec_neg (vec)"),
-    ._description  = QString("Returns a reversed copy of the given vector."),
+    ._description  = QString("Returns a new vector whose elements are the negative of the corresponding ones in the "
+                             "given vector."),
 };
 
 /*!
