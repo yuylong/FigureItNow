@@ -205,7 +205,7 @@ void finFigureConfig::setStartArrowSize(double size)
 
 void finFigureConfig::setStartArrowRadian(double rad)
 {
-    this->_endArrow.setRadian(rad);
+    this->_startArrow.setRadian(rad);
 }
 
 void finFigureConfig::setEndArrowType(finFigureArrowType type)
