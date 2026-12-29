@@ -26,6 +26,12 @@ Binary: `FigureItNow7/build/FigureItNow7.exe`. Run GUI with no args; headless wi
 
 **No tests and no linter.** A clean CMake build is the only local correctness signal. After source edits, rebuild; for UI changes, launch via F5 (VSCode `launch.json`). `build/compile_commands.json` is the IntelliSense source of truth. Tag pushes run `.github/workflows/release-installer.yml` to build and release the Windows installer.
 
+## Wiki
+
+- The project wiki lives in its own repository (`yuylong/FigureItNow.wiki.git`). Every page exists in **four languages** — English, Simplified Chinese (`-zh`), Traditional Chinese (`-zh-tw`) and Japanese (`-ja`) — and user-facing changes must be applied to all four in sync.
+- `Builtin-Functions*.md` and `Builtin-Constants*.md` are generated from `FigureItNow7/` by the scripts in the wiki repo's `_tools/` directory: clone the wiki, run `generate_builtin_functions.py` / `generate_builtin_constants.py` once per language (commands in `.github/workflows/sync-wiki.yml`), then run `_tools/check_wiki.py .` and push.
+- When a system variable is added, add its gloss to the four description maps in the wiki repo's `_tools/generate_builtin_constants.py` (`DESCRIPTIONS`, `DESCRIPTIONS_ZH`, `DESCRIPTIONS_ZH_TW`, `DESCRIPTIONS_JA`) before regenerating. Tag pushes (`v*`) re-run the generators automatically via `.github/workflows/sync-wiki.yml` when the `WIKI_SYNC_TOKEN` secret is configured.
+
 ## Conventions that differ from defaults
 
 - **Throw, don't return error codes for mutators.** Recent commits convert mutating methods from `finErrorCode` returns to `void` + `throw` via `finThrow`. Follow this direction for new code; don't reintroduce `bool`/`finErrorCode` returns where a throw is appropriate.
