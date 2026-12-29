@@ -40,6 +40,7 @@ static finExecVariable *_sysvar_pythagoras_const();
 static finExecVariable *_sysvar_theodorus_const();
 static finExecVariable *_sysvar_euler_mascheroni_const();
 static finExecVariable *_sysvar_golden_ratio();
+static finExecVariable *_sysvar_golden_ratio_conjugate();
 static finExecVariable *_sysvar_meissel_mertens_const();
 static finExecVariable *_sysvar_bernsteins_const();
 static finExecVariable *_sysvar_gauss_kuzmin_wirsing_const();
@@ -104,6 +105,7 @@ _finSysvarGencall _finSysvarGencallList[] = {
     _sysvar_theodorus_const,
     _sysvar_euler_mascheroni_const,
     _sysvar_golden_ratio,
+    _sysvar_golden_ratio_conjugate,
     _sysvar_meissel_mertens_const,
     _sysvar_bernsteins_const,
     _sysvar_gauss_kuzmin_wirsing_const,
@@ -363,6 +365,15 @@ static finExecVariable *_sysvar_euler_mascheroni_const()
 static finExecVariable *_sysvar_golden_ratio()
 {
     return _sysvar_gen_num_var(QString("GOLDEN_RATIO"), 1.61803398874989484820458683436563811);
+}
+
+/*!
+ *  \brief Returns the system variable \c GOLDEN_RATIO_CONJUGATE.
+ *  \return Newly created read-only variable, or \c nullptr on allocation failure.
+ */
+static finExecVariable *_sysvar_golden_ratio_conjugate()
+{
+    return _sysvar_gen_num_var(QString("GOLDEN_RATIO_CONJUGATE"), 0.61803398874989484820458683436563811);
 }
 
 /*!
