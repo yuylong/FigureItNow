@@ -591,7 +591,23 @@ void MainWindow::on_actManual_triggered()
 
 void MainWindow::on_actWiki_triggered()
 {
-    QDesktopServices::openUrl(QUrl(QString("https://github.com/yuylong/FigureItNow/wiki")));
+    QString wikihome;
+    switch ( finUiLanguageManager::getInstance()->getEffectiveLanguage() ) {
+    case finUiLanguageManager::LANG_SIMPLIFIED_CHINESE:
+        wikihome = QStringLiteral("https://github.com/yuylong/FigureItNow/wiki/Home-zh");
+        break;
+    case finUiLanguageManager::LANG_TRADITIONAL_CHINESE:
+        wikihome = QStringLiteral("https://github.com/yuylong/FigureItNow/wiki/Home-zh-tw");
+        break;
+    case finUiLanguageManager::LANG_JAPANESE:
+        wikihome = QStringLiteral("https://github.com/yuylong/FigureItNow/wiki/Home-ja");
+        break;
+    case finUiLanguageManager::LANG_ENGLISH:
+    default:
+        wikihome = QStringLiteral("https://github.com/yuylong/FigureItNow/wiki/Home");
+        break;
+    }
+    QDesktopServices::openUrl(QUrl(wikihome));
 }
 
 void MainWindow::on_actAbout_triggered()

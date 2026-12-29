@@ -89,6 +89,15 @@ public:
 
     /*! \brief Returns the language currently applied to the application. */
     Language getLanguage() const;
+    /*!
+     *  \brief Returns the concrete language actually applied to the application.
+     *
+     *  Unlike \ref getLanguage, this never returns \ref LANG_SYSTEM: the system default is resolved to the
+     *  matching supported language, or to \ref LANG_ENGLISH when the system locale has no translation.
+     *
+     *  \return The effective UI language.
+     */
+    Language getEffectiveLanguage() const;
     /*! \brief Returns the language persisted in the settings file. */
     Language getSavedLanguage() const;
 
@@ -139,7 +148,8 @@ private:
 
     QTranslator *_qtTranslator; //!< Translator for the Qt base translations, or \c nullptr when not installed.
     QTranslator *_appTranslator; //!< Translator for the application translations, or \c nullptr when not installed.
-    Language _language;         //!< Language currently applied to the application.
+    Language _language;         //!< Language selected by the user, which may be \ref LANG_SYSTEM.
+    Language _effectiveLanguage; //!< Concrete language installed, never \ref LANG_SYSTEM.
 };
 
 #endif // FINUILANGUAGEMANAGER_H

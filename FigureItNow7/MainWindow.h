@@ -136,7 +136,7 @@ private slots:
     /*! \brief Opens the script language manual in the default browser. */
     void on_actManual_triggered();
 
-    /*! \brief Opens the project wiki in the default browser. */
+    /*! \brief Opens the project wiki home page for the current UI language in the default browser. */
     void on_actWiki_triggered();
 
     /*! \brief Shows the About dialog. */

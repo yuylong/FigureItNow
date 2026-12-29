@@ -48,6 +48,7 @@ finUiLanguageManager::finUiLanguageManager()
     this->_qtTranslator = nullptr;
     this->_appTranslator = nullptr;
     this->_language = LANG_SYSTEM;
+    this->_effectiveLanguage = LANG_ENGLISH;
 }
 
 finUiLanguageManager::~finUiLanguageManager()
@@ -110,6 +111,11 @@ finUiLanguageManager::Language finUiLanguageManager::getLanguage() const
     return this->_language;
 }
 
+finUiLanguageManager::Language finUiLanguageManager::getEffectiveLanguage() const
+{
+    return this->_effectiveLanguage;
+}
+
 finUiLanguageManager::Language finUiLanguageManager::getSavedLanguage() const
 {
     QSettings *settings = _createSettings();
@@ -160,6 +166,12 @@ void finUiLanguageManager::_installTranslators(Language lang)
     app->removeTranslator(this->_qtTranslator);
 
     QLocale locale = (lang == LANG_SYSTEM) ? QLocale() : QLocale(getLanguageCode(lang));
+    Language effective = lang;
+    if ( lang == LANG_SYSTEM ) {
+        effective = getLanguageFromCode(locale.name());
+        if ( effective == LANG_SYSTEM )
+            effective = LANG_ENGLISH;
+    }
 
     // Qt's own strings (standard dialog buttons and the like) come from the Qt translations directory. A missing file
     // is tolerated: the standard buttons then simply stay in English.
@@ -182,9 +194,12 @@ void finUiLanguageManager::_installTranslators(Language lang)
         // language instead of relying on the implicit fallback to the source strings.
         loaded = this->_appTranslator->load(QString::fromLatin1(_TRANS_FALLBACK_FILE),
                                             QString::fromLatin1(_TRANS_RESOURCE_DIR));
+        effective = LANG_ENGLISH;
     }
     if ( loaded )
         app->installTranslator(this->_appTranslator);
+
+    this->_effectiveLanguage = effective;
 }
 
 void finUiLanguageManager::_saveLanguage(Language lang) const
