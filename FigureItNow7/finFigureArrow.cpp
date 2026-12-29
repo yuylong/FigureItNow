@@ -44,6 +44,10 @@ QString finFigureArrow::getTypeName(finFigureArrowType type)
       case finFigureArrow::TP_OPEN:
         return QString("open");
         break;
+
+      case finFigureArrow::TP_HOLLOW_TRIANGLE:
+        return QString("hollow_triangle");
+        break;
     }
     return QString();
 }
@@ -60,6 +64,8 @@ finFigureArrowType finFigureArrow::parseTypeString(const QString &str)
         return finFigureArrow::TP_SQUARE;
     else if ( QString::compare(str, QString("open")) == 0 )
         return finFigureArrow::TP_OPEN;
+    else if ( QString::compare(str, QString("hollow_triangle")) == 0 )
+        return finFigureArrow::TP_HOLLOW_TRIANGLE;
     else
         return finFigureArrow::TP_NONE;
 }
@@ -75,6 +81,7 @@ finErrorCode finFigureArrow::fillTypesInComboBox(QComboBox *cmbox)
     cmbox->addItem("circle", QVariant("circle"));
     cmbox->addItem("square", QVariant("square"));
     cmbox->addItem("open", QVariant("open"));
+    cmbox->addItem("hollow_triangle", QVariant("hollow_triangle"));
 
     return finErrorKits::EC_SUCCESS;
 }
@@ -195,6 +202,10 @@ finFigureArrow::lineShrinkPoint(const QPointF &arwpt, const QPointF &prevpt, con
         return this->lineShrinkPtOpen(prevpt, arwpt, cfg);
         break;
 
+      case finFigureArrow::TP_HOLLOW_TRIANGLE:
+        return this->lineShrinkPtHollowTriangle(prevpt, arwpt, cfg);
+        break;
+
       default:
         return arwpt;
         break;
@@ -227,6 +238,10 @@ void finFigureArrow::getPixelPath(QList<finFigurePath> *pathlist,
 
       case finFigureArrow::TP_OPEN:
         this->getPixelPathOpen(pathlist, arwpt, prevpt, cfg);
+        break;
+
+      case finFigureArrow::TP_HOLLOW_TRIANGLE:
+        this->getPixelPathHollowTriangle(pathlist, arwpt, prevpt, cfg);
         break;
 
       default:
@@ -400,6 +415,50 @@ void finFigureArrow::getPixelPathOpen(QList<finFigurePath> *pathlist,
     path.moveTo(pt1);
     path.lineTo(arwpt);
     path.lineTo(pt2);
+
+    finFigurePath figpath;
+    figpath.setPen(this->getArrowPen(cfg));
+    figpath.setBrush(Qt::NoBrush);
+    figpath.setPath(path);
+    pathlist->append(figpath);
+}
+
+double finFigureArrow::lineShrinkLenHollowTriangle(const finFigureConfig *cfg) const
+{
+    Q_UNUSED(cfg);
+
+    // Stop the line at the triangle base so that no line is shown inside the hollow shape.
+    return this->_length;
+}
+
+QPointF
+finFigureArrow::lineShrinkPtHollowTriangle(const QPointF &prevpt, const QPointF &arwpt,
+                                           const finFigureConfig *cfg) const
+{
+    double linelen = finFigureAlg::pointsDistance(prevpt, arwpt);
+    double shrinklen = this->lineShrinkLenHollowTriangle(cfg);
+    if ( shrinklen >= linelen )
+        return prevpt;
+
+    return finFigureAlg::movePointInside(arwpt, prevpt, shrinklen);
+}
+
+void finFigureArrow::getPixelPathHollowTriangle(QList<finFigurePath> *pathlist,
+                                                const QPointF &arwpt, const QPointF &prevpt,
+                                                const finFigureConfig *cfg) const
+{
+    QPointF trft = finFigureAlg::movePointInside(arwpt, prevpt, this->_length);
+    double trftlen = this->_length * tan(this->_rad / 2.0);
+    QPointF trhvec = arwpt - trft;
+    QPointF trftvec = finFigureAlg::getVerticalVector(trhvec, trftlen);
+
+    QPointF trpt1 = trft + trftvec;
+    QPointF trpt2 = trft - trftvec;
+    QPainterPath path;
+    path.moveTo(arwpt);
+    path.lineTo(trpt1);
+    path.lineTo(trpt2);
+    path.closeSubpath();
 
     finFigurePath figpath;
     figpath.setPen(this->getArrowPen(cfg));

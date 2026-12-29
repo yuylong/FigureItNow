@@ -42,11 +42,12 @@ public:
      *  \brief Supported arrowhead shapes.
      */
     enum Type {
-        TP_NONE,      //!< No arrowhead is drawn.
-        TP_TRIANGLE,  //!< A closed triangular arrowhead is drawn.
-        TP_CIRCLE,    //!< A filled circular arrowhead is drawn.
-        TP_SQUARE,    //!< A filled square arrowhead aligned with the line is drawn.
-        TP_OPEN,      //!< An open arrowhead formed by two angled lines is drawn.
+        TP_NONE,            //!< No arrowhead is drawn.
+        TP_TRIANGLE,        //!< A closed triangular arrowhead is drawn.
+        TP_CIRCLE,          //!< A filled circular arrowhead is drawn.
+        TP_SQUARE,          //!< A filled square arrowhead aligned with the line is drawn.
+        TP_OPEN,            //!< An open arrowhead formed by two angled lines is drawn.
+        TP_HOLLOW_TRIANGLE, //!< An outlined, unfilled triangular arrowhead is drawn.
     };
 
     /*! \name Type Helpers
@@ -142,6 +143,15 @@ private:
     /*! \brief Appends an open arrowhead path made of two angled lines to \a pathlist. */
     void getPixelPathOpen(QList<finFigurePath> *pathlist, const QPointF &arwpt, const QPointF &prevpt,
                           const finFigureConfig *cfg) const;
+
+    /*! \brief Calculates the hollow triangular arrowhead's line-shrink distance. */
+    double lineShrinkLenHollowTriangle(const finFigureConfig *cfg) const;
+    /*! \brief Calculates the shortened endpoint for a hollow triangular arrowhead. */
+    QPointF lineShrinkPtHollowTriangle(const QPointF &prevpt, const QPointF &arwpt,
+                                       const finFigureConfig *cfg) const;
+    /*! \brief Appends an outlined triangular arrowhead path to \a pathlist. */
+    void getPixelPathHollowTriangle(QList<finFigurePath> *pathlist, const QPointF &arwpt, const QPointF &prevpt,
+                                    const finFigureConfig *cfg) const;
 };
 
 typedef finFigureArrow::Type finFigureArrowType;
