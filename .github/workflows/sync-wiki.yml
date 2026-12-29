@@ -82,8 +82,12 @@ jobs:
         run: |
           python3 wiki/_tools/generate_builtin_functions.py FigureItNow7 wiki/Builtin-Functions.md
           python3 wiki/_tools/generate_builtin_functions.py FigureItNow7 wiki/Builtin-Functions-zh.md --lang zh
+          python3 wiki/_tools/generate_builtin_functions.py FigureItNow7 wiki/Builtin-Functions-zh-tw.md --lang zh-tw
+          python3 wiki/_tools/generate_builtin_functions.py FigureItNow7 wiki/Builtin-Functions-ja.md --lang ja
           python3 wiki/_tools/generate_builtin_constants.py FigureItNow7 wiki/Builtin-Constants.md
           python3 wiki/_tools/generate_builtin_constants.py FigureItNow7 wiki/Builtin-Constants-zh.md --lang zh
+          python3 wiki/_tools/generate_builtin_constants.py FigureItNow7 wiki/Builtin-Constants-zh-tw.md --lang zh-tw
+          python3 wiki/_tools/generate_builtin_constants.py FigureItNow7 wiki/Builtin-Constants-ja.md --lang ja
 
       - name: Validate wiki
         if: steps.token.outputs.present == 'true'
