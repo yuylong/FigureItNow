@@ -407,16 +407,15 @@ QString finGraphConfig::getRenderHintsName(const QPainter::RenderHints &hints)
 QPainter::RenderHints finGraphConfig::parseRenderHints(const QString &name)
 {
     if ( QString::compare(name, QString("none"), Qt::CaseInsensitive) == 0 ) {
-        // TODO: Use QFlag instead
-        return QPainter::Antialiasing;
+        return QPainter::RenderHints();
     } else if ( QString::compare(name, QString("high_antialiasing"), Qt::CaseInsensitive) == 0 ) {
         return (QPainter::Antialiasing | QPainter::SmoothPixmapTransform);
     } else if ( QString::compare(name, QString("antialiasing"), Qt::CaseInsensitive) == 0 ) {
-        return (QPainter::Antialiasing);
-    } else if ( QString::compare(name, QString("smooth_image"), Qt::CaseInsensitive) == 0 ) {
-        return (QPainter::SmoothPixmapTransform);
-    } else {
-        // TODO: Use QFlag instead
         return QPainter::Antialiasing;
+    } else if ( QString::compare(name, QString("smooth_image"), Qt::CaseInsensitive) == 0 ) {
+        return QPainter::SmoothPixmapTransform;
+    } else {
+        finThrow(finErrorKits::EC_INVALID_PARAM,
+                 QString("Unknown render level name: %1").arg(name));
     }
 }

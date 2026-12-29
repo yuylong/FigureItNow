@@ -209,8 +209,8 @@ public:
     ///@{
     /*! \brief Returns the configuration name for the given hints (e.g. "high_antialiasing"). */
     static QString getRenderHintsName(const QPainter::RenderHints &hints);
-    /*! \brief Returns the render hints for the given configuration name, defaulting to
-     *         QPainter::Antialiasing for unknown names.
+    /*! \brief Returns the render hints for the given configuration name, throwing an exception
+     *         with EC_INVALID_PARAM for unknown names.
      */
     static QPainter::RenderHints parseRenderHints(const QString &name);
     ///@}
