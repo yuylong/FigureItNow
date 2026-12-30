@@ -171,12 +171,37 @@ const QTextCharFormat &finUiSyntaxHighlighter::globalBaseFormat()
 finUiSyntaxHighlighter::finUiSyntaxHighlighter(QTextDocument *parent)
     : QSyntaxHighlighter(parent)
 {
-    this->loadDefaultConfig();
-    parent->setDefaultFont(globalBaseFormat().font());
+    this->_syntaxHighlight = true;
 
+    this->loadDefaultConfig();
     this->installFormatList();
     this->installRegExpList();
+    if ( parent != nullptr )
+        parent->setDefaultFont(this->getBaseFormat().font());
     return;
+}
+
+void finUiSyntaxHighlighter::applyConfig(const finUiEdtrConfig &config)
+{
+    this->_syntaxHighlight = config.isSyntaxHighlightEnabled();
+
+    for ( int i = 0; i < this->_formatConfig.count(); i++ ) {
+        if ( this->_formatConfig[i].type != TP_BASIC )
+            continue;
+
+        this->_formatConfig[i].fontFamily = config.getFontFamily();
+        this->_formatConfig[i].fontFamilyValid = true;
+        this->_formatConfig[i].fontSize = config.getFontSize();
+        this->_formatConfig[i].fontSizeValid = true;
+        this->_formatConfig[i].foregroundColor = config.getForegroundColor();
+        this->_formatConfig[i].fgColorValid = true;
+        break;
+    }
+
+    this->installFormatList();
+    if ( this->document() != nullptr )
+        this->document()->setDefaultFont(this->getBaseFormat().font());
+    this->rehighlight();
 }
 
 QTextCharFormat finUiSyntaxHighlighter::convertConfigToFormat(TextFormatConfig config, const QTextCharFormat &basefmt)
@@ -492,6 +517,10 @@ void finUiSyntaxHighlighter::highlightBlock(const QString &text)
 {
     QTextCharFormat baseformat = this->getBaseFormat();
     this->setFormat(0, text.length(), baseformat);
+    if ( !this->_syntaxHighlight ) {
+        this->setCurrentBlockState(ST_NORMAL);
+        return;
+    }
 
     QList<finUiSyntaxHighlighter::IgnoreItem> ignorerange;
     this->handleCommentAndString(text, &ignorerange);

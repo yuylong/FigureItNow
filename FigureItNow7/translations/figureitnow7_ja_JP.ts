@@ -781,43 +781,33 @@
         <name>finUiEdtrFontConfigDlg</name>
         <message>
             <location filename="../finUiEdtrFontConfigDlg.ui" line="14" />
-            <source>Dialog</source>
-            <translation>ダイアログ</translation>
+            <source>Script Editor Properties</source>
+            <translation>スクリプトエディタのプロパティ</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="33" />
-            <source>Foreground Color:</source>
-            <translation>前景色：</translation>
-        </message>
-        <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="40" />
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="22" />
             <source>Font Name:</source>
             <translation>フォント名：</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="47" />
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="35" />
             <source>Font Size:</source>
             <translation>フォントサイズ：</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="54" />
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="64" />
+            <source>Foreground Color:</source>
+            <translation>前景色：</translation>
+        </message>
+        <message>
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="81" />
             <source>Background Color:</source>
             <translation>背景色：</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="84" />
-            <source>Font Weight::</source>
-            <translation>フォントの太さ：</translation>
-        </message>
-        <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="91" />
-            <source>Category:</source>
-            <translation>カテゴリ：</translation>
-        </message>
-        <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="101" />
-            <source>Basic</source>
-            <translation>基本</translation>
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="98" />
+            <source>Enable Syntax Highlighting</source>
+            <translation>シンタックスハイライトを有効にする</translation>
         </message>
     </context>
     <context>

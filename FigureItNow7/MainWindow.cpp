@@ -33,6 +33,7 @@
 #include "finGraphPanelScene.h"
 #include "finUiFigConfigDlg.h"
 #include "finUiGraphConfigDlg.h"
+#include "finUiEdtrFontConfigDlg.h"
 #include "finUiAboutDlg.h"
 #include "finUiLanguageManager.h"
 
@@ -44,6 +45,7 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->setupUi(this);
 
     this->_fileDirPath = QDir::homePath();
+    this->_edtrConfig.loadFromSettings();
     this->_langActionGroup = nullptr;
     this->setupLanguageActions();
     this->retranslateOwnText();
@@ -163,6 +165,7 @@ finErrorCode MainWindow::openScriptFile(const QString &filepath)
 
     neweditor->applyFigureConfig(&this->_defFigConfig);
     neweditor->applyGraphConfig(&this->_defGraphConfig);
+    neweditor->applyEditorConfig(this->_edtrConfig);
     neweditor->setCompilerOutput(ui->dwcCompilerOutput);
     QObject::connect(neweditor, SIGNAL(scriptModificationChanged(bool)),
                      this, SLOT(scriptEditor_scriptModificationChanged(bool)));
@@ -180,6 +183,7 @@ finErrorCode MainWindow::createNewScriptFile()
 
     neweditor->applyFigureConfig(&this->_defFigConfig);
     neweditor->applyGraphConfig(&this->_defGraphConfig);
+    neweditor->applyEditorConfig(this->_edtrConfig);
     neweditor->setCompilerOutput(ui->dwcCompilerOutput);
     QObject::connect(neweditor, SIGNAL(scriptModificationChanged(bool)),
                      this, SLOT(scriptEditor_scriptModificationChanged(bool)));
@@ -446,6 +450,27 @@ void MainWindow::on_actDefGraphConfig_triggered()
             continue;
 
         editor->applyGraphConfig(&this->_defGraphConfig);
+    }
+}
+
+void MainWindow::on_actEditorProperty_triggered()
+{
+    finUiEdtrFontConfigDlg edtrcfgdlg(this);
+    edtrcfgdlg.fillFromConfig(this->_edtrConfig);
+
+    edtrcfgdlg.exec();
+    if ( edtrcfgdlg.result() != QDialog::Accepted )
+        return;
+
+    edtrcfgdlg.applyToConfig(this->_edtrConfig);
+    this->_edtrConfig.saveToSettings();
+
+    for ( int i = 0; i < ui->tbwDocumentList->count(); i++ ) {
+        finUiScriptEditor *editor = this->getEditorAt(i);
+        if ( editor == nullptr )
+            continue;
+
+        editor->applyEditorConfig(this->_edtrConfig);
     }
 }
 

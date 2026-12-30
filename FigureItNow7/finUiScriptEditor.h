@@ -30,6 +30,7 @@
 #include "finGraphPanelScene.h"
 #include "finGraphConfig.h"
 #include "finSyntaxErrorDump.h"
+#include "finUiEdtrConfig.h"
 #include "finUiSyntaxHighlighter.h"
 
 
@@ -207,6 +208,16 @@ public:
      *  \param graphconfig  Configuration to copy from. Must not be \c nullptr.
      */
     void applyGraphConfig(finGraphConfig *graphconfig);
+
+    /*!
+     *  \brief Applies an appearance configuration to the script editor.
+     *
+     *  Updates the script text editor colors and forwards the font and syntax highlighting settings
+     *  to the syntax highlighter.
+     *
+     *  \param config  Editor appearance configuration to apply.
+     */
+    void applyEditorConfig(const finUiEdtrConfig &config);
 
     /*!
      *  \brief Reports whether the current figure contains any figure objects.

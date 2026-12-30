@@ -20,6 +20,7 @@
 #include <QGraphicsScene>
 
 #include "finErrorCode.h"
+#include "finUiEdtrConfig.h"
 #include "finUiScriptEditor.h"
 
 
@@ -115,6 +116,9 @@ private slots:
     /*! \brief Edits the default graph configuration and applies it to all editors. */
     void on_actDefGraphConfig_triggered();
 
+    /*! \brief Edits the script editor properties and applies them to all editors. */
+    void on_actEditorProperty_triggered();
+
     /*! \brief Compiles and executes the current script and draws its figure. */
     void on_actDraw_triggered();
 
@@ -190,6 +194,7 @@ private:
     Ui::MainWindow *ui;                 //!< Generated UI widgets from the .ui form.
     finFigureConfig _defFigConfig;      //!< Default figure configuration applied to new editors.
     finGraphConfig _defGraphConfig;     //!< Default graph configuration applied to new editors.
+    finUiEdtrConfig _edtrConfig;        //!< Script editor appearance applied to all editors.
     QActionGroup *_langActionGroup;     //!< Mutually exclusive UI language actions.
 
     QString _fileDirPath; //!< Last directory or file path used by file dialogs.

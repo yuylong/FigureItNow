@@ -93,6 +93,7 @@
     <addaction name="separator"/>
     <addaction name="actDefFigConfig"/>
     <addaction name="actDefGraphConfig"/>
+    <addaction name="actEditorProperty"/>
    </widget>
    <widget class="QMenu" name="mnuActions">
     <property name="title">

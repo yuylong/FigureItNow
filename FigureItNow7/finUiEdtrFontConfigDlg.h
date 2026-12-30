@@ -7,11 +7,10 @@
  */
 
 /*! \file finUiEdtrFontConfigDlg.h
- *  \brief Declaration of the editor font configuration dialog.
+ *  \brief Declaration of the script editor properties dialog.
  *
- *  This file declares finUiEdtrFontConfigDlg, the QDialog used to configure editor font categories.
- *  The dialog shows a font list and controls for font name, size, weight, foreground color, and
- *  background color.
+ *  This file declares finUiEdtrFontConfigDlg, the QDialog used to configure the script editor font,
+ *  colors, and syntax highlighting.
  */
 
 #ifndef FINUIEDTRFONTCONFIGDLG_H
@@ -19,15 +18,18 @@
 
 #include <QDialog>
 
+#include "finUiEdtrConfig.h"
+
 namespace Ui {
 class finUiEdtrFontConfigDlg;
 }
 
 /*! \class finUiEdtrFontConfigDlg
- *  \brief Dialog for configuring editor font categories.
+ *  \brief Dialog for configuring the script editor appearance.
  *
- *  The dialog owns the widgets generated from finUiEdtrFontConfigDlg.ui. It provides the standard
- *  accepted/rejected dialog flow through its button box.
+ *  The dialog owns the widgets generated from finUiEdtrFontConfigDlg.ui. It loads its controls from
+ *  a finUiEdtrConfig with fillFromConfig(), lets the user edit them, and writes them back with
+ *  applyToConfig().
  */
 class finUiEdtrFontConfigDlg : public QDialog
 {
@@ -35,16 +37,30 @@ class finUiEdtrFontConfigDlg : public QDialog
 
 public:
     /*!
-     *  \brief Constructs the editor font configuration dialog.
+     *  \brief Constructs the script editor properties dialog.
      *
-     *  Initializes the generated UI and prepares the font list and font property controls.
+     *  Initializes the generated UI.
      *
      *  \param parent  Parent widget, or \c nullptr when the dialog has no parent.
      */
     explicit finUiEdtrFontConfigDlg(QWidget *parent = nullptr);
 
-    /*! \brief Destroys the editor font configuration dialog and its generated UI. */
+    /*! \brief Destroys the script editor properties dialog and its generated UI. */
     ~finUiEdtrFontConfigDlg();
+
+    /*!
+     *  \brief Loads the dialog controls from an editor configuration.
+     *
+     *  \param config  Editor configuration to read.
+     */
+    void fillFromConfig(const finUiEdtrConfig &config);
+
+    /*!
+     *  \brief Writes the dialog controls back to an editor configuration.
+     *
+     *  \param config  Editor configuration to update.
+     */
+    void applyToConfig(finUiEdtrConfig &config) const;
 
 private:
     Ui::finUiEdtrFontConfigDlg *ui;  //!< Generated UI widgets from the .ui form.

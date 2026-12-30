@@ -160,6 +160,7 @@ set(SOURCES
     finUiAboutDlg.cpp
     finUiColorLabel.cpp
     finUiCommandLine.cpp
+    finUiEdtrConfig.cpp
     finUiEdtrFontConfigDlg.cpp
     finUiFigConfigDlg.cpp
     finUiFigureWidget.cpp
@@ -230,6 +231,7 @@ set(HEADERS
     finUiAboutDlg.h
     finUiColorLabel.h
     finUiCommandLine.h
+    finUiEdtrConfig.h
     finUiEdtrFontConfigDlg.h
     finUiFigConfigDlg.h
     finUiFigureWidget.h

@@ -30,6 +30,7 @@
 #include <QClipboard>
 #include <QByteArray>
 #include <QBuffer>
+#include <QPalette>
 #include <QMimeData>
 
 #include "finGraphPanelScene.h"
@@ -323,6 +324,16 @@ void finUiScriptEditor::applyGraphConfig(finGraphConfig *graphconfig)
     finGraphConfig *mycfg = this->_figContainer.getGraphConfig();
     Q_ASSERT(mycfg != nullptr);
     mycfg->copyGraphConfig(graphconfig);
+}
+
+void finUiScriptEditor::applyEditorConfig(const finUiEdtrConfig &config)
+{
+    QPalette palette = ui->pteScriptCode->palette();
+    palette.setColor(QPalette::Base, config.getBackgroundColor());
+    palette.setColor(QPalette::Text, config.getForegroundColor());
+    ui->pteScriptCode->setPalette(palette);
+
+    this->_syntaxHighlighter->applyConfig(config);
 }
 
 bool finUiScriptEditor::containsFigureObjects() const

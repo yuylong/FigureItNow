@@ -6,106 +6,98 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>539</width>
-    <height>282</height>
+    <width>420</width>
+    <height>210</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Script Editor Properties</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout" stretch="1,0">
+  <layout class="QVBoxLayout" name="verticalLayout">
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout" stretch="1,1">
-     <item>
-      <widget class="QListView" name="lsvFontList"/>
+    <layout class="QFormLayout" name="formLayout">
+     <item row="0" column="0">
+      <widget class="QLabel" name="lblFont">
+       <property name="text">
+        <string>Font Name:</string>
+       </property>
+       <property name="buddy">
+        <cstring>fcbFont</cstring>
+       </property>
+      </widget>
      </item>
-     <item>
-      <layout class="QGridLayout" name="gridLayout" columnminimumwidth="0,1">
-       <item row="1" column="1">
-        <widget class="QFontComboBox" name="fcbFont"/>
-       </item>
-       <item row="3" column="1">
-        <widget class="QComboBox" name="cmbShape"/>
-       </item>
-       <item row="4" column="0">
-        <widget class="QCheckBox" name="ckbFgColorChecked">
-         <property name="text">
-          <string>Foreground Color:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="1" column="0">
-        <widget class="QCheckBox" name="ckbFontChecked">
-         <property name="text">
-          <string>Font Name:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
-        <widget class="QCheckBox" name="ckbSizeChecked">
-         <property name="text">
-          <string>Font Size:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="0">
-        <widget class="QCheckBox" name="ckbBgColorChecked">
-         <property name="text">
-          <string>Background Color:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="4" column="1">
-        <widget class="finUiColorLabel" name="lblFgColor">
-         <property name="frameShape">
-          <enum>QFrame::Box</enum>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-       </item>
-       <item row="5" column="1">
-        <widget class="finUiColorLabel" name="lblBgColor">
-         <property name="frameShape">
-          <enum>QFrame::Box</enum>
-         </property>
-         <property name="text">
-          <string/>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="1">
-        <widget class="QDoubleSpinBox" name="dsbSize"/>
-       </item>
-       <item row="3" column="0">
-        <widget class="QCheckBox" name="ckbShapeChecked">
-         <property name="text">
-          <string>Font Weight::</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="0">
-        <widget class="QLabel" name="lblCategoryTitle">
-         <property name="text">
-          <string>Category:</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QLineEdit" name="leCategory">
-         <property name="enabled">
-          <bool>true</bool>
-         </property>
-         <property name="text">
-          <string>Basic</string>
-         </property>
-         <property name="readOnly">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-      </layout>
+     <item row="0" column="1">
+      <widget class="QFontComboBox" name="fcbFont"/>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="lblSize">
+       <property name="text">
+        <string>Font Size:</string>
+       </property>
+       <property name="buddy">
+        <cstring>dsbSize</cstring>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QDoubleSpinBox" name="dsbSize">
+       <property name="decimals">
+        <number>1</number>
+       </property>
+       <property name="minimum">
+        <double>4.000000000000000</double>
+       </property>
+       <property name="maximum">
+        <double>72.000000000000000</double>
+       </property>
+       <property name="singleStep">
+        <double>1.000000000000000</double>
+       </property>
+       <property name="value">
+        <double>10.000000000000000</double>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="0">
+      <widget class="QLabel" name="lblFgColorTitle">
+       <property name="text">
+        <string>Foreground Color:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="2" column="1">
+      <widget class="finUiColorLabel" name="lblFgColor">
+       <property name="frameShape">
+        <enum>QFrame::Box</enum>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="0">
+      <widget class="QLabel" name="lblBgColorTitle">
+       <property name="text">
+        <string>Background Color:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="3" column="1">
+      <widget class="finUiColorLabel" name="lblBgColor">
+       <property name="frameShape">
+        <enum>QFrame::Box</enum>
+       </property>
+       <property name="text">
+        <string/>
+       </property>
+      </widget>
+     </item>
+     <item row="4" column="0" colspan="2">
+      <widget class="QCheckBox" name="ckbSyntaxHighlight">
+       <property name="text">
+        <string>Enable Syntax Highlighting</string>
+       </property>
+      </widget>
      </item>
     </layout>
    </item>

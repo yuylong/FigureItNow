@@ -73,6 +73,7 @@ SOURCES += main.cpp\
     finGraphPanelPainter.cpp \
     finGraphPanelWidget.cpp \
     finFigurePoint3D.cpp \
+    finUiEdtrConfig.cpp \
     finUiEdtrFontConfigDlg.cpp \
     finUiFigureWidget.cpp \
     finGraphPanelScene.cpp \
@@ -125,6 +126,7 @@ HEADERS  += MainWindow.h \
     finGraphPanelPainter.h \
     finGraphPanelWidget.h \
     finFigurePoint3D.h \
+    finUiEdtrConfig.h \
     finUiEdtrFontConfigDlg.h \
     finUiFigureWidget.h \
     finGraphPanelScene.h \

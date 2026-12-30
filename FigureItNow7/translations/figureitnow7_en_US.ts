@@ -781,43 +781,33 @@
         <name>finUiEdtrFontConfigDlg</name>
         <message>
             <location filename="../finUiEdtrFontConfigDlg.ui" line="14" />
-            <source>Dialog</source>
-            <translation>Dialog</translation>
+            <source>Script Editor Properties</source>
+            <translation>Script Editor Properties</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="33" />
-            <source>Foreground Color:</source>
-            <translation>Foreground Color:</translation>
-        </message>
-        <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="40" />
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="22" />
             <source>Font Name:</source>
             <translation>Font Name:</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="47" />
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="35" />
             <source>Font Size:</source>
             <translation>Font Size:</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="54" />
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="64" />
+            <source>Foreground Color:</source>
+            <translation>Foreground Color:</translation>
+        </message>
+        <message>
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="81" />
             <source>Background Color:</source>
             <translation>Background Color:</translation>
         </message>
         <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="84" />
-            <source>Font Weight::</source>
-            <translation>Font Weight::</translation>
-        </message>
-        <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="91" />
-            <source>Category:</source>
-            <translation>Category:</translation>
-        </message>
-        <message>
-            <location filename="../finUiEdtrFontConfigDlg.ui" line="101" />
-            <source>Basic</source>
-            <translation>Basic</translation>
+            <location filename="../finUiEdtrFontConfigDlg.ui" line="98" />
+            <source>Enable Syntax Highlighting</source>
+            <translation>Enable Syntax Highlighting</translation>
         </message>
     </context>
     <context>

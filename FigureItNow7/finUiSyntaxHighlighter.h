@@ -25,6 +25,7 @@
 #include <QRegularExpression>
 
 #include "finErrorCode.h"
+#include "finUiEdtrConfig.h"
 
 
 /*! \class finUiSyntaxHighlighter
@@ -85,6 +86,7 @@ protected:
     QList<TextFormatConfig> _formatConfig;          //!< Configured formats loaded at construction.
     QMap<Type, QTextCharFormat> _formatList;        //!< Resolved character formats by token type.
     QMap<Type, QRegularExpression> _regExpList;     //!< Token matching expressions by token type.
+    bool _syntaxHighlight;                          //!< Whether token coloring is applied.
 
 public:
     /*!
@@ -109,6 +111,17 @@ public:
      *  \return Configured format for \p type, or the base format when no format is installed.
      */
     QTextCharFormat getTypedFormat(Type type) const;
+
+    /*!
+     *  \brief Applies the editor appearance configuration to the highlighter.
+     *
+     *  Updates the basic text format with the configured font family, font size, and foreground
+     *  color, stores the syntax highlighting switch, rebuilds the format table, updates the
+     *  document default font, and rehighlights the document.
+     *
+     *  \param config  Editor appearance configuration to apply.
+     */
+    void applyConfig(const finUiEdtrConfig &config);
 
 protected:
     /*! \brief Loads the built-in default token format configuration. */

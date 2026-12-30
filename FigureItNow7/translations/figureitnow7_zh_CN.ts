@@ -781,43 +781,33 @@
     <name>finUiEdtrFontConfigDlg</name>
     <message>
         <location filename="../finUiEdtrFontConfigDlg.ui" line="14"/>
-        <source>Dialog</source>
-        <translation>对话框</translation>
+        <source>Script Editor Properties</source>
+        <translation>脚本编辑器属性</translation>
     </message>
     <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="33"/>
-        <source>Foreground Color:</source>
-        <translation>前景色：</translation>
-    </message>
-    <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="40"/>
+        <location filename="../finUiEdtrFontConfigDlg.ui" line="22"/>
         <source>Font Name:</source>
         <translation>字体名称：</translation>
     </message>
     <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="47"/>
+        <location filename="../finUiEdtrFontConfigDlg.ui" line="35"/>
         <source>Font Size:</source>
         <translation>字体大小：</translation>
     </message>
     <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="54"/>
+        <location filename="../finUiEdtrFontConfigDlg.ui" line="64"/>
+        <source>Foreground Color:</source>
+        <translation>前景色：</translation>
+    </message>
+    <message>
+        <location filename="../finUiEdtrFontConfigDlg.ui" line="81"/>
         <source>Background Color:</source>
         <translation>背景色：</translation>
     </message>
     <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="84"/>
-        <source>Font Weight::</source>
-        <translation>字体粗细：</translation>
-    </message>
-    <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="91"/>
-        <source>Category:</source>
-        <translation>类别：</translation>
-    </message>
-    <message>
-        <location filename="../finUiEdtrFontConfigDlg.ui" line="101"/>
-        <source>Basic</source>
-        <translation>基础</translation>
+        <location filename="../finUiEdtrFontConfigDlg.ui" line="98"/>
+        <source>Enable Syntax Highlighting</source>
+        <translation>启用语法高亮</translation>
     </message>
 </context>
 <context>
