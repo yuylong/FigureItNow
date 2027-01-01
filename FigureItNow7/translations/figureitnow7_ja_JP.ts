@@ -710,8 +710,8 @@
         </message>
         <message>
             <location filename="../finUiAboutDlg.ui" line="55" />
-            <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Version: [:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;Author: Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2026 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;GUI Support: QT [:qtver:] (build with QT [:qtbuildver:])&lt;br/&gt;Adobe PDF Support: QPdfWriter in QT.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-            <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;バージョン：[:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;作成者：Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2026 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;GUI サポート：QT [:qtver:]（ビルド時の QT [:qtbuildver:]）&lt;br/&gt;Adobe PDF サポート：QT の QPdfWriter&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+            <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Version: [:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;Author: Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2027 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;GUI Support: QT [:qtver:] (build with QT [:qtbuildver:])&lt;br/&gt;Adobe PDF Support: QPdfWriter in QT.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+            <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;バージョン：[:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;作成者：Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2027 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;GUI サポート：QT [:qtver:]（ビルド時の QT [:qtbuildver:]）&lt;br/&gt;Adobe PDF サポート：QT の QPdfWriter&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
         </message>
     </context>
     <context>

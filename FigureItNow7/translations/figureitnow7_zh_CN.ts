@@ -710,8 +710,8 @@
     </message>
     <message>
         <location filename="../finUiAboutDlg.ui" line="55"/>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Version: [:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;Author: Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2026 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;GUI Support: QT [:qtver:] (build with QT [:qtbuildver:])&lt;br/&gt;Adobe PDF Support: QPdfWriter in QT.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;版本：[:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;作者：Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2026 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;图形界面支持：QT [:qtver:]（构建时使用 QT [:qtbuildver:]）&lt;br/&gt;Adobe PDF 支持：QT 中的 QPdfWriter&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Version: [:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;Author: Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2027 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;GUI Support: QT [:qtver:] (build with QT [:qtbuildver:])&lt;br/&gt;Adobe PDF Support: QPdfWriter in QT.&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;版本：[:version:]&lt;br/&gt;[:branch:] [:gitver:]&lt;br/&gt;([:gittime:])&lt;/p&gt;&lt;p&gt;GNU GENERAL PUBLIC LICENSE, version 3&lt;/a&gt;&lt;br/&gt;作者：Yulong Yu&lt;/p&gt;&lt;p&gt;Copyright(c) 2015 - 2027 Yulong Yu, All Rights Reserved.&lt;/p&gt;&lt;p&gt;图形界面支持：QT [:qtver:]（构建时使用 QT [:qtbuildver:]）&lt;br/&gt;Adobe PDF 支持：QT 中的 QPdfWriter&lt;br/&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
