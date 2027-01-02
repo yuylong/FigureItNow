@@ -23,6 +23,27 @@ finExecOperartorCalc::finExecOperartorCalc()
     return;
 }
 
+/*! \brief Returns the script-visible name of a runtime variable type. */
+static QString _varTypeName(finExecVariable::Type type)
+{
+    switch ( type ) {
+      case finExecVariable::TP_NULL:
+        return QString("null");
+      case finExecVariable::TP_NUMERIC:
+        return QString("numeric");
+      case finExecVariable::TP_STRING:
+        return QString("string");
+      case finExecVariable::TP_IMAGE:
+        return QString("image");
+      case finExecVariable::TP_ARRAY:
+        return QString("array");
+      case finExecVariable::TP_LINK:
+        return QString("link");
+      default:
+        return QString("unknown");
+    }
+}
+
 bool finExecOperartorCalc::varLogicValue(finExecVariable *var)
 {
     if ( var == nullptr )
@@ -552,17 +573,24 @@ _letOpCall(QList<finExecVariable *> *oprands, finExecVariable **retval)
     finExecVariable *oprand1 = finExecVariable::transLinkTarget(oprands->at(0));
     finExecVariable *oprand2 = finExecVariable::transLinkTarget(oprands->at(1));
     if ( oprand1 == nullptr || oprand2 == nullptr )
-        return finErrorKits::EC_INVALID_PARAM;
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Assignment requires two valid operands.");
 
     if ( !oprand1->isLeftValue() || oprand1->isWriteProtected() )
-        return finErrorKits::EC_INVALID_PARAM;
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Cannot assign to a read-only target.");
 
-    // To make the value receiver has the same type with the source variable.
-    if ( oprand1->getType() != finExecVariable::TP_NULL &&
-         oprand1->getType() != oprand2->getType() )
-        return finErrorKits::EC_INVALID_PARAM;
+    if ( oprand2->getType() == finExecVariable::TP_NULL ) {
+        // Assigning NIL clears the target variable back to the null value.
+        oprand1->disposeValue();
+    } else {
+        // To make the value receiver has the same type with the source variable.
+        if ( oprand1->getType() != finExecVariable::TP_NULL &&
+             oprand1->getType() != oprand2->getType() )
+            finThrow(finErrorKits::EC_INVALID_PARAM,
+                     QString("Cannot assign a %1 value to a %2 variable.")
+                             .arg(_varTypeName(oprand2->getType()), _varTypeName(oprand1->getType())));
 
-    oprand1->smartCopyVariableValue(oprand2);
+        oprand1->smartCopyVariableValue(oprand2);
+    }
 
     *retval = oprand1;
     return finErrorKits::EC_SUCCESS;
@@ -783,28 +811,55 @@ _logicXorOpCall(QList<finExecVariable *> *oprands, finExecVariable **retval)
 /*! \brief Obtains an array item using a numeric index. */
 static finErrorCode _accessOpCall(QList<finExecVariable *> *oprands, finExecVariable **retval)
 {
-    finExecVariable *parent = finExecVariable::transLinkTarget(oprands->at(0));
-    finExecVariable *aryidx = finExecVariable::transLinkTarget(oprands->at(1));
+    return finExecOperartorCalc::execAccessCalc(oprands->at(0), oprands->at(1), false, retval);
+}
+
+finErrorCode
+finExecOperartorCalc::execAccessCalc(finExecVariable *parent, finExecVariable *aryidx, bool create,
+                                     finExecVariable **retval)
+{
+    if ( parent == nullptr || aryidx == nullptr || retval == nullptr )
+        finThrow(finErrorKits::EC_NULL_POINTER, "Array access operand is missing.");
+
+    parent = finExecVariable::transLinkTarget(parent);
+    aryidx = finExecVariable::transLinkTarget(aryidx);
     if ( parent == nullptr || aryidx == nullptr )
-        return finErrorKits::EC_INVALID_PARAM;
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Array access requires two valid operands.");
 
-    finExecVariable *child = nullptr;
+    if ( aryidx->getType() != finExecVariable::TP_NUMERIC )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Array index must be a numeric value.");
 
-    if ( (parent->getType() == finExecVariable::TP_NULL ||
-          parent->getType() == finExecVariable::TP_ARRAY) &&
-         aryidx->getType() == finExecVariable::TP_NUMERIC ) {
-        double dbidx = aryidx->getNumericValue();
+    double dbidx = aryidx->getNumericValue();
+    if ( dbidx < 0.0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Array index cannot be negative.");
 
-        child = parent->getVariableItemAt((int)dbidx);
+    if ( parent->getType() != finExecVariable::TP_NULL &&
+         parent->getType() != finExecVariable::TP_ARRAY )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Only an array value can be indexed.");
+
+    // A fractional index is truncated toward zero to select an item.
+    int idx = static_cast<int>(dbidx);
+
+    finExecVariable *child;
+    if ( create && parent->isLeftValue() && !parent->isWriteProtected() )
+        child = parent->ensureVariableItemAt(idx);
+    else
+        child = parent->getVariableItemAt(idx);
+
+    if ( child == nullptr ) {
+        // Reading a missing item yields NIL without extending the array. An assignment target that
+        // cannot be extended yields a read-only null so the assignment reports the write failure.
+        child = new finExecVariable();
         if ( child == nullptr )
             return finErrorKits::EC_OUT_OF_MEMORY;
-    } else {
-        return finErrorKits::EC_INVALID_PARAM;
+
+        child->setWriteProtected();
+        child->clearLeftValue();
+    } else if ( !child->isLeftValue() ) {
+        child->removeFromArray();
     }
 
     *retval = child;
-    if ( !child->isLeftValue() )
-        child->removeFromArray();
     return finErrorKits::EC_SUCCESS;
 }
 

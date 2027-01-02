@@ -1432,6 +1432,8 @@ static finErrorCode _sysfunc_write_graph_config(finExecFunction *self, finExecEn
             int arylen = 0;
             if ( !cfgvalue->isNumericArray(&arylen) )
                 return finErrorKits::EC_INVALID_PARAM;
+            if ( arylen < 2 )
+                return finErrorKits::EC_INVALID_PARAM;
             graphconfig->setPanelPixelSize(cfgvalue->getVariableItemAt(0)->getNumericValue(),
                                            cfgvalue->getVariableItemAt(1)->getNumericValue());
         } else if ( QString::compare(cfgname, "origin_point_x") == 0 ) {
@@ -1445,6 +1447,8 @@ static finErrorCode _sysfunc_write_graph_config(finExecFunction *self, finExecEn
         } else if ( QString::compare(cfgname, "origin_point") == 0 ) {
             int arylen = 0;
             if ( !cfgvalue->isNumericArray(&arylen) )
+                return finErrorKits::EC_INVALID_PARAM;
+            if ( arylen < 2 )
                 return finErrorKits::EC_INVALID_PARAM;
             graphconfig->setOriginPixelPoint(cfgvalue->getVariableItemAt(0)->getNumericValue(),
                                              cfgvalue->getVariableItemAt(1)->getNumericValue());

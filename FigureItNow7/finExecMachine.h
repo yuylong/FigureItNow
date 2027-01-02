@@ -249,6 +249,14 @@ private:
     finErrorCode instExecExprStr(finSyntaxNode *synnode, finExecFlowControl *flowctl);
     finErrorCode instExecExprFunc(finSyntaxNode *synnode, finExecEnvironment *env, finExecFlowControl *flowctl);
     finErrorCode instExecExprOper(finSyntaxNode *synnode, finExecEnvironment *env, finExecFlowControl *flowctl);
+
+    /*! \brief Evaluates an array-access expression used as an assignment target.
+     *
+     *  Missing array items are created so the following assignment can write into the indexed slot,
+     *  while every sub-expression (the base value and the index) is still evaluated as a read.
+     */
+    finErrorCode instExecExprAssignTarget(finSyntaxNode *synnode, finExecEnvironment *env,
+                                          finExecFlowControl *flowctl);
     ///@}
 
     /*! \name Function Definition Helpers

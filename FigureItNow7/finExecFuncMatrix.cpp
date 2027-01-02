@@ -66,7 +66,7 @@ static finErrorCode _sysfunc_array(finExecFunction *self, finExecEnvironment *en
             break;
 
         finExecVariable *itemvar = finExecVariable::transLinkTarget(finExecFunction::getExtendArgAt(env, aryidx));
-        finExecVariable *retitemvar = retvar->getVariableItemAt(aryidx);
+        finExecVariable *retitemvar = retvar->ensureVariableItemAt(aryidx);
         if ( retitemvar == nullptr ) {
             delete retvar;
             return finErrorKits::EC_STATE_ERROR;

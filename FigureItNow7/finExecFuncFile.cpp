@@ -118,7 +118,7 @@ static finErrorCode _sysfunc_load_numerical_csv(finExecFunction *self, finExecEn
     QTextStream tsin(&fp);
     while ( !tsin.atEnd() ) {
         QString lnstr = tsin.readLine();
-        finExecVariable *rowvar = retvar->getVariableItemAt(currow);
+        finExecVariable *rowvar = retvar->ensureVariableItemAt(currow);
 
         finExecAlg::csStringToNumArrayVar(lnstr, rowvar);
         currow++;
@@ -191,7 +191,7 @@ static finErrorCode _sysfunc_load_string_csv(finExecFunction *self, finExecEnvir
     QTextStream tsin(&fp);
     while ( !tsin.atEnd() ) {
         QString lnstr = tsin.readLine();
-        finExecVariable *rowvar = retvar->getVariableItemAt(currow);
+        finExecVariable *rowvar = retvar->ensureVariableItemAt(currow);
 
         finExecAlg::csStringToStrArrayVar(lnstr, rowvar);
         currow++;
@@ -265,7 +265,7 @@ static finErrorCode _sysfunc_load_auto_csv(finExecFunction *self, finExecEnviron
     QTextStream tsin(&fp);
     while ( !tsin.atEnd() ) {
         QString lnstr = tsin.readLine();
-        finExecVariable *rowvar = retvar->getVariableItemAt(currow);
+        finExecVariable *rowvar = retvar->ensureVariableItemAt(currow);
 
         finExecAlg::csStringToArrayVar(lnstr, rowvar);
         currow++;

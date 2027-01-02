@@ -235,18 +235,21 @@ finExecVariable *finExecVariable::getVariableItemAt(int idx) const
 
 finExecVariable *finExecVariable::getVariableItemAt(int idx)
 {
+    return static_cast<const finExecVariable *>(this)->getVariableItemAt(idx);
+}
+
+finExecVariable *finExecVariable::ensureVariableItemAt(int idx)
+{
     if ( this->_type != TP_ARRAY && this->_type != TP_NULL )
-        return nullptr;
+        finThrow(finErrorKits::EC_STATE_ERROR, "Cannot allocate array items for this variable type.");
+    if ( idx < 0 )
+        finThrow(finErrorKits::EC_INVALID_PARAM, "Array index cannot be negative.");
 
     if ( this->_type == TP_NULL )
         this->_type = TP_ARRAY;
-    if ( idx < 0 )
-        return nullptr;
 
-    if ( idx < this->_itemList.count() )
-        return this->_itemList.at(idx);
-
-    this->preallocArrayLength(idx + 1);
+    if ( idx >= this->_itemList.count() )
+        this->preallocArrayLength(idx + 1);
 
     return this->_itemList.at(idx);
 }
@@ -574,6 +577,9 @@ void finExecVariable::copyVariableValueIn(finExecVariable *srcvar)
     this->_type = srcvar->getType();
 
     switch ( srcvar->_type ) {
+      case TP_NULL:
+        break;
+
       case TP_NUMERIC:
         this->_numVal = srcvar->getNumericValue();
         break;

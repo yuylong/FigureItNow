@@ -57,6 +57,22 @@ public:
      */
     static finErrorCode execOpCalc(finLexOperatorType optype,
                                    QList<finExecVariable *> *oprands, finExecVariable **retval);
+
+    /*! \brief Resolves one array-access operation on already evaluated operands.
+     *
+     *  A read access never extends the indexed array: an out-of-range access yields a detached,
+     *  read-only null value. When \a create is true and the target array is writable, missing items are
+     *  created so that a following assignment can write into the indexed slot.
+     *
+     *  \param parent  Indexed value, which must be an array or a null value.
+     *  \param aryidx  Index expression, which must evaluate to a non-negative numeric value.
+     *  \param create  \c true for an assignment target that may create missing items.
+     *  \param retval  Receives the item or a detached null value.
+     *  \return An execution status code.
+     *  \throws finException EC_INVALID_PARAM when the operands cannot take part in an array access.
+     */
+    static finErrorCode execAccessCalc(finExecVariable *parent, finExecVariable *aryidx, bool create,
+                                       finExecVariable **retval);
 };
 
 #endif // FINEXECOPERARTORCLAC_H

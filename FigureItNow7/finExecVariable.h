@@ -147,10 +147,18 @@ public:
     int getArrayLength() const;
     /*! \brief Grows an array to at least \a len items. */
     void preallocArrayLength(int len);
-    /*! \brief Returns an existing array item without extending the array. */
+    /*! \brief Returns an existing array item without extending or creating the array. */
     finExecVariable *getVariableItemAt(int idx) const;
-    /*! \brief Returns an array item, extending a null or array value as required. */
+    /*! \brief Returns an existing array item without extending or creating the array. */
     finExecVariable *getVariableItemAt(int idx);
+    /*! \brief Returns the array item at \a idx, extending a null or array value as required.
+     *
+     *  \param idx  Non-negative index of the item.
+     *  \return The existing or newly created item; never \c nullptr.
+     *  \throws finException EC_STATE_ERROR when this value is neither null nor an array, or
+     *          EC_INVALID_PARAM when \a idx is negative.
+     */
+    finExecVariable *ensureVariableItemAt(int idx);
     /*! \brief Deletes all array items and leaves the variable as an empty array. */
     void clearArrayItems();
 

@@ -679,6 +679,31 @@ finExecMachine::instExecExprFunc(finSyntaxNode *synnode, finExecEnvironment *env
     return finErrorKits::EC_SUCCESS;
 }
 
+/*! \brief Returns whether \a synnode is an array-access expression. */
+static bool _isAccessExpression(finSyntaxNode *synnode)
+{
+    if ( synnode == nullptr || synnode->getType() != finSyntaxNode::TP_EXPRESS )
+        return false;
+
+    finLexNode *lexnode = synnode->getCommandLexNode();
+    return (lexnode != nullptr && lexnode->getType() == finLexNode::TP_OPERATOR &&
+            lexnode->getOperator() == finLexNode::OP_ACCESS);
+}
+
+/*! \brief Builds the execution error text reported for an operator calculation exception. */
+static QString _opCalcErrorDesc(const finException &e)
+{
+    QString errdesc = e.getErrorDescription();
+    if ( !errdesc.isEmpty() )
+        return errdesc;
+
+    const QString *codesc = finErrorKits::errcodeToString(e.getErrorCode());
+    if ( codesc != nullptr && !codesc->isEmpty() )
+        return *codesc;
+
+    return QString("Invalid expression.");
+}
+
 finErrorCode
 finExecMachine::instExecExprOper(finSyntaxNode *synnode, finExecEnvironment *env, finExecFlowControl *flowctl)
 {
@@ -686,12 +711,17 @@ finExecMachine::instExecExprOper(finSyntaxNode *synnode, finExecEnvironment *env
     finLexNode *lexnode = synnode->getCommandLexNode();
     QList<finExecVariable *> oprands;
     finExecVariable *retvar;
+    bool assignlhs = (lexnode->getOperator() == finLexNode::OP_LET);
 
     for ( int i = 0; i < synnode->getSubListCount(); i++ ) {
         finExecVariable *oprand;
+        finSyntaxNode *opnode = synnode->getSubSyntaxNode(i);
         flowctl->resetFlowControl();
 
-        errcode = instantExecute(synnode->getSubSyntaxNode(i), env, flowctl);
+        if ( assignlhs && i == 0 && _isAccessExpression(opnode) )
+            errcode = this->instExecExprAssignTarget(opnode, env, flowctl);
+        else
+            errcode = instantExecute(opnode, env, flowctl);
         if ( finErrorKits::isErrorResult(errcode) )
             goto out;
 
@@ -704,7 +734,13 @@ finExecMachine::instExecExprOper(finSyntaxNode *synnode, finExecEnvironment *env
         oprands.append(oprand);
     }
 
-    errcode = finExecOperartorCalc::execOpCalc(lexnode->getOperator(), &oprands, &retvar);
+    try {
+        errcode = finExecOperartorCalc::execOpCalc(lexnode->getOperator(), &oprands, &retvar);
+    } catch ( const finException &e ) {
+        this->appendExecutionError(lexnode, _opCalcErrorDesc(e));
+        errcode = e.getErrorCode();
+        goto out;
+    }
     if ( finErrorKits::isErrorResult(errcode) ) {
         this->appendExecutionError(lexnode, QString("Invalid expression."));
         goto out;
@@ -720,6 +756,72 @@ out:
         oprands.removeFirst();
         finExecVariable::releaseNonLeftVariable(var);
     }
+    return errcode;
+}
+
+finErrorCode
+finExecMachine::instExecExprAssignTarget(finSyntaxNode *synnode, finExecEnvironment *env,
+                                         finExecFlowControl *flowctl)
+{
+    finErrorCode errcode = finErrorKits::EC_SUCCESS;
+    finLexNode *lexnode = synnode->getCommandLexNode();
+    finExecVariable *basevar = nullptr;
+    finExecVariable *idxvar = nullptr;
+    finExecVariable *retvar = nullptr;
+    bool goon = true;
+
+    if ( synnode->getSubListCount() != 2 ) {
+        this->appendExecutionError(lexnode, QString("Invalid expression."));
+        return finErrorKits::EC_READ_ERROR;
+    }
+
+    flowctl->resetFlowControl();
+    finSyntaxNode *basenode = synnode->getSubSyntaxNode(0);
+    if ( _isAccessExpression(basenode) )
+        errcode = this->instExecExprAssignTarget(basenode, env, flowctl);
+    else
+        errcode = this->instantExecute(basenode, env, flowctl);
+    if ( finErrorKits::isErrorResult(errcode) )
+        goto out;
+
+    goon = true;
+    errcode = flowctl->checkFlowForExpress(&goon, lexnode, this);
+    if ( finErrorKits::isErrorResult(errcode) || !goon )
+        goto out;
+    basevar = flowctl->pickReturnVariable();
+
+    flowctl->resetFlowControl();
+    errcode = this->instantExecute(synnode->getSubSyntaxNode(1), env, flowctl);
+    if ( finErrorKits::isErrorResult(errcode) )
+        goto out;
+
+    goon = true;
+    errcode = flowctl->checkFlowForExpress(&goon, lexnode, this);
+    if ( finErrorKits::isErrorResult(errcode) || !goon )
+        goto out;
+    idxvar = flowctl->pickReturnVariable();
+
+    try {
+        errcode = finExecOperartorCalc::execAccessCalc(basevar, idxvar, true, &retvar);
+    } catch ( const finException &e ) {
+        this->appendExecutionError(lexnode, _opCalcErrorDesc(e));
+        errcode = e.getErrorCode();
+        goto out;
+    }
+    if ( finErrorKits::isErrorResult(errcode) ) {
+        this->appendExecutionError(lexnode, QString("Invalid expression."));
+        goto out;
+    }
+
+    flowctl->resetFlowControl();
+    flowctl->setFlowNext();
+    flowctl->setReturnVariable(retvar);
+    retvar = nullptr;
+    errcode = finErrorKits::EC_SUCCESS;
+out:
+    finExecVariable::releaseNonLeftVariable(basevar);
+    finExecVariable::releaseNonLeftVariable(idxvar);
+    finExecVariable::releaseNonLeftVariable(retvar);
     return errcode;
 }
 
